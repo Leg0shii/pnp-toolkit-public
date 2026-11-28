@@ -15,9 +15,13 @@ step in a single self-contained Lean 4 file and files it as a pull request to `o
 bot runs the official checker on the file, accepted files are merged, and a leaderboard counts steps and points.
 
 "We" here means one person, one home PC, and a team of AI coding agents (Claude Code sessions in the cloud) that
-wrote almost all of the code in this repository. Over four days the setup filed about 1,400 accepted steps and
-27,089 points. In the night of 28 November it held first place on the leaderboard in both steps and points for
-about two hours, and it was in third place on points when we stopped.
+wrote almost all of the code in this repository. Over four days the setup filed about 1,400 accepted proofs and
+27,089 points.
+
+**For a while we were #1 on the leaderboard in both points and proofs.** In the night of 28 November 2026 the
+account `Leg0shii` led the proof count for about two hours and the points table for about an hour and a half, both
+at once from roughly 01:25 to 02:55 UTC. A snapshot at 02:58 UTC showed 25,861 points and 1,308 proofs, ahead of
+second place in both. We were in third place on points when we stopped later that morning.
 
 The idea that carried most of the run: steps are released in **families**. Many steps share one statement shape
 and differ only in a table, a graph or a bound. So instead of proving steps one at a time, we wrote one generator
