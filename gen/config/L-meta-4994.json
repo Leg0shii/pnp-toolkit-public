@@ -1,0 +1,34 @@
+{
+  "step": "L-meta-4994",
+  "title": "Petersen graph minus a vertex, first gate OR(x_0, x_4), second gate OR(first gate, x_i): a straight-line program reaching the target needs 14 instructions",
+  "rows": 24,
+  "inputs": [
+    4358697,
+    8397251,
+    662022,
+    304212,
+    8980632,
+    1068256,
+    2199296,
+    12709888,
+    16646144
+  ],
+  "first_gate": {
+    "op": "or",
+    "args": [
+      0,
+      4
+    ]
+  },
+  "ops": [
+    "and",
+    "or"
+  ],
+  "ones_const": true,
+  "gate_bound": 14,
+  "target": 3428671,
+  "symmetry": "auto",
+  "statement": {
+    "shape": "foldl_second"
+  }
+}

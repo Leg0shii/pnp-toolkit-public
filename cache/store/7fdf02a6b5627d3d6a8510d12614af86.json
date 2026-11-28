@@ -1,0 +1,1 @@
+{"kind": "step", "src": "predicted L_meta_T18369900206753774248.lean | gen6p capped re-solve w5", "patch": "patch6", "orig_bytes": 402273, "ci_src": "w6 estimate 200+0.06*rows (patch6 sample of 10, max 7548 rows)", "ci_s": 877, "size": 274106, "gen": "gen6p-cap+patch6"}

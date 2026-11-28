@@ -1,0 +1,60 @@
+# Rectangle-cover verdicts (research, 14:01 UTC). Exact = ILP over all maximal rectangles.
+# cover = true minimum. "<=k" TRUE iff k >= cover; ">k" TRUE iff k < cover.
+# "LP" lower rows are reachable by a weight argument (prasincs does these: PRs 15047/15062 on 9996/9998 at 13:30).
+# "SEARCH" lower rows need the hull-search checker: team/rect/gen.py + template.lean (python3 gen.py L-meta-N -> Lean file).
+# 9x9 ones: cover 7, LP 6.0
+L-meta-9991 FALSE
+L-meta-9992 TRUE  SEARCH  CLOSED on desk (proved by the lease holder; our file compiled but the step was held)
+L-meta-9993 TRUE  witness (gone)
+L-meta-9994 FALSE
+# 10x10 ones: cover 10, LP 7.5
+L-meta-9294 FALSE
+L-meta-9298 TRUE  SEARCH (rival PR open)
+# 11x11 ones: cover 8, LP 6.47
+L-meta-9995 FALSE
+L-meta-9996 TRUE  LP  (rival PR 15047; our file team/rect/L_meta_9996.lean compiles)
+L-meta-9997 FALSE
+L-meta-9998 TRUE  LP  (rival PR 15062; our file team/rect/L_meta_9998.lean compiles)
+L-meta-9999 FALSE
+L-meta-10000 TRUE SEARCH  CLAIMED research (500k nodes, needs a better search first)
+# 13x13 zeros A (9307/9313): cover 11 or 12, both gone from the desk
+# 13x13 zeros B: cover 13, LP 13.0
+L-meta-10041 FALSE
+L-meta-10042 TRUE  LP
+L-meta-10043 FALSE
+L-meta-10044 TRUE  LP
+# 15x15 ones: cover 14, LP 10.0
+L-meta-9981 FALSE
+L-meta-9982 TRUE  SEARCH  DONE: PR 15146, desk now lists it as proved
+L-meta-9983 FALSE
+L-meta-9984 TRUE  SEARCH  CLOSED on desk (proved by the lease holder; our 98 KB file compiled at 13:59, too late)
+L-meta-9985 TRUE  witness (14 rectangles)
+L-meta-9986 FALSE
+# 16x20 zeros: cover between 9 and 12, LP 8.0
+L-meta-10033 FALSE
+L-meta-10034 TRUE  CLOSED on desk (proved by someone else)
+L-meta-10035 unknown
+L-meta-10036 unknown
+L-meta-10037 TRUE  CLOSED on desk (proved, so cover <= 12)
+L-meta-10038 FALSE (10037 proved)
+L-meta-10039 TRUE  witness (13 rectangles found)
+L-meta-10040 FALSE
+# 16x16 zeros: cover between 9 and 11, LP 7.62
+L-meta-10049 FALSE
+L-meta-10050 TRUE  LP
+L-meta-10051 FALSE
+L-meta-10052 TRUE  LP
+L-meta-10053 unknown (true iff cover = 9)
+L-meta-11098 unknown (true iff cover >= 10)
+# 17x17 zeros: cover 17, LP 17.0
+L-meta-10045 FALSE
+L-meta-10046 TRUE  LP
+# 21x21 ones: cover 14, LP 11.67
+L-meta-9987 FALSE
+L-meta-9988 TRUE  SEARCH (8.5k nodes) but rival PR 15225 open: held
+L-meta-9989 FALSE
+L-meta-9990 TRUE  SEARCH (76k nodes) but rival PR 15186 open: held
+# 21x21 zeros (9329..9350): cover between 10 and 20, unresolved: all eight unknown
+# desk outcomes seen 14:00 (gaps.json withdrawn): proved 9313 9985 9993 9996 9998 10002 10013 10015 10017 10029 10031 10039 10042 10044 10050; their twins are false
+# 25x30, 29x29, 31x31: remaining rows computing
+# STILL FREE SEARCH ROW: L-meta-10000 (research on it)

@@ -1,0 +1,2 @@
+REJECTED (no-theorem): the file declares no theorem named PEqualNP.Defs (one lemma, one file: the theorem carries the module's name)
+memprof: peak anon 6.56 GB at t=37.6855s, peak file-backed 6.68 GB, samples 70

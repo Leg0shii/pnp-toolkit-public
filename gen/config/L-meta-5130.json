@@ -1,0 +1,31 @@
+{
+  "step": "L-meta-5130",
+  "title": "Petersen graph minus a vertex, first gate NOT x_0 (29 rows): for every admissible second gate, no monotone circuit with 12 or 13 further gates computes the target",
+  "rows": 29,
+  "inputs": [
+    503381504,
+    18022921,
+    176694291,
+    70599750,
+    30017540,
+    987296,
+    107774216,
+    359669808,
+    427868608
+  ],
+  "extra": [
+    33489407
+  ],
+  "ops": [
+    "and",
+    "or"
+  ],
+  "ones_const": true,
+  "gate_bound": 14,
+  "target": 65535,
+  "symmetry": "auto",
+  "statement": {
+    "shape": "circuit_bv",
+    "min_size": 12
+  }
+}

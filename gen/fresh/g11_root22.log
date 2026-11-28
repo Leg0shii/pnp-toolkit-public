@@ -1,0 +1,77 @@
+G11 R+J=22 J=0 R=22 UNSAT 6.8s
+G11 R+J=22 J=1 R=21 SAT 0.7s
+   layer 0  x1  rows [(1, 4), (1, 8)]  ncols 13
+   layer 0  x3  rows [(3, 6)]  ncols 9
+   layer 0  x4  rows [(1, 4)]  ncols 6
+   layer 0  x4  rows [(4, 8), (4, 10)]  ncols 11
+   layer 0  x5  rows [(2, 5), (5, 8), (5, 9)]  ncols 16
+   layer 0  x6  rows [(3, 6), (6, 10)]  ncols 15
+   layer 0  x9  rows [(0, 9), (7, 9), (8, 9)]  ncols 19
+   layer 0  x10  rows [(0, 10), (2, 10)]  ncols 19
+   layer 1  x0  rows [(0, 9), (0, 10)]  ncols 9
+   layer 1  x2  rows [(2, 5), (2, 10)]  ncols 11
+   layer 1  x3  rows [(3, 6), (3, 7)]  ncols 7
+   layer 1  x4  rows [(1, 4)]  ncols 1
+   layer 1  x4  rows [(1, 4)]  ncols 4
+   layer 1  x4  rows [(1, 4), (4, 8)]  ncols 2
+   layer 1  x6  rows [(6, 7)]  ncols 7
+   layer 1  x7  rows [(3, 7), (6, 7), (7, 9)]  ncols 17
+   layer 1  x8  rows [(1, 8), (4, 8), (5, 8), (8, 9)]  ncols 19
+   layer 1  x9  rows [(5, 9)]  ncols 14
+   layer 1  x10  rows [(4, 10), (6, 10)]  ncols 15
+G11 R+J=22 J=2 R=20 SAT 0.6s
+   layer 0  x0  rows [(0, 9), (0, 10)]  ncols 9
+   layer 0  x1  rows [(1, 4), (1, 8)]  ncols 13
+   layer 0  x2  rows [(2, 5), (2, 10)]  ncols 11
+   layer 0  x3  rows [(3, 6), (3, 7)]  ncols 14
+   layer 0  x4  rows [(1, 4), (4, 8), (4, 10)]  ncols 11
+   layer 0  x4  rows [(4, 8), (4, 10)]  ncols 5
+   layer 0  x5  rows [(2, 5), (5, 8), (5, 9)]  ncols 13
+   layer 0  x5  rows [(5, 8), (5, 9)]  ncols 3
+   layer 0  x6  rows [(3, 6)]  ncols 10
+   layer 0  x6  rows [(6, 7), (6, 10)]  ncols 13
+   layer 0  x7  rows [(3, 7), (7, 9)]  ncols 10
+   layer 0  x7  rows [(6, 7)]  ncols 7
+   layer 0  x7  rows [(6, 7), (7, 9)]  ncols 4
+   layer 0  x8  rows [(1, 8), (8, 9)]  ncols 11
+   layer 0  x8  rows [(4, 8), (8, 9)]  ncols 8
+   layer 0  x8  rows [(5, 8)]  ncols 8
+   layer 1  x9  rows [(0, 9), (5, 9), (7, 9), (8, 9)]  ncols 19
+   layer 2  x10  rows [(0, 10), (2, 10), (4, 10), (6, 10)]  ncols 19
+G11 R+J=22 J=3 R=19 SAT 0.2s
+   layer 0  x0  rows [(0, 9)]  ncols 5
+   layer 0  x0  rows [(0, 10)]  ncols 5
+   layer 0  x1  rows [(1, 4), (1, 8)]  ncols 13
+   layer 0  x2  rows [(2, 5)]  ncols 8
+   layer 0  x2  rows [(2, 10)]  ncols 5
+   layer 0  x3  rows [(3, 6), (3, 7)]  ncols 14
+   layer 0  x5  rows [(2, 5), (5, 8), (5, 9)]  ncols 16
+   layer 0  x8  rows [(1, 8)]  ncols 9
+   layer 0  x8  rows [(1, 8), (4, 8), (5, 8), (8, 9)]  ncols 2
+   layer 0  x8  rows [(4, 8)]  ncols 11
+   layer 0  x8  rows [(4, 8), (5, 8), (8, 9)]  ncols 6
+   layer 0  x8  rows [(8, 9)]  ncols 5
+   layer 0  x9  rows [(0, 9), (5, 9), (7, 9)]  ncols 8
+   layer 0  x9  rows [(0, 9), (7, 9), (8, 9)]  ncols 11
+   layer 0  x10  rows [(0, 10), (2, 10), (4, 10), (6, 10)]  ncols 19
+   layer 1  x6  rows [(3, 6), (6, 7), (6, 10)]  ncols 17
+   layer 2  x7  rows [(3, 7), (6, 7), (7, 9)]  ncols 17
+   layer 3  x4  rows [(1, 4), (4, 8), (4, 10)]  ncols 16
+G11 R+J=22 J=4 R=18 SAT 0.4s
+   layer 0  x0  rows [(0, 9), (0, 10)]  ncols 5
+   layer 0  x1  rows [(1, 4)]  ncols 8
+   layer 0  x1  rows [(1, 4), (1, 8)]  ncols 5
+   layer 0  x2  rows [(2, 5)]  ncols 8
+   layer 0  x2  rows [(2, 10)]  ncols 6
+   layer 0  x3  rows [(3, 6), (3, 7)]  ncols 14
+   layer 0  x5  rows [(2, 5), (5, 8), (5, 9)]  ncols 5
+   layer 0  x5  rows [(2, 5), (5, 9)]  ncols 11
+   layer 0  x6  rows [(3, 6), (6, 10)]  ncols 10
+   layer 0  x6  rows [(6, 7), (6, 10)]  ncols 7
+   layer 0  x8  rows [(1, 8), (4, 8), (5, 8), (8, 9)]  ncols 19
+   layer 0  x10  rows [(0, 10), (2, 10), (4, 10)]  ncols 18
+   layer 1  x7  rows [(3, 7), (6, 7), (7, 9)]  ncols 17
+   layer 2  x9  rows [(0, 9), (5, 9), (7, 9), (8, 9)]  ncols 19
+   layer 3  x0  rows [(0, 9)]  ncols 4
+   layer 3  x10  rows [(0, 10), (6, 10)]  ncols 8
+   layer 4  x4  rows [(1, 4), (4, 8), (4, 10)]  ncols 16

@@ -1,0 +1,34 @@
+{
+  "step": "L-meta-3188",
+  "title": "Petersen graph minus a vertex, first gate OR(x_0, x_2): a constant-free trace reaching the target needs 15 steps",
+  "rows": 24,
+  "inputs": [
+    202052,
+    276515,
+    549652,
+    1097833,
+    101010,
+    10616859,
+    4456668,
+    2624736,
+    13635328
+  ],
+  "first_gate": {
+    "op": "or",
+    "args": [
+      0,
+      2
+    ]
+  },
+  "ops": [
+    "and",
+    "or"
+  ],
+  "ones_const": false,
+  "gate_bound": 14,
+  "target": 16773120,
+  "symmetry": "auto",
+  "statement": {
+    "shape": "mem_len_fin"
+  }
+}

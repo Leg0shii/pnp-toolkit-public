@@ -1,0 +1,1 @@
+{"kind": "step", "src": "predicted L_meta_999999.lean", "patch": "patch6", "orig_bytes": 334619, "ci_src": "w6 estimate 200+0.06*rows (patch6 sample of 10, max 7548 rows)", "ci_s": 758}

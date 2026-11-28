@@ -1,0 +1,21 @@
+import Mathlib
+open Lean Elab Command Meta
+def rssAnon : IO Nat := do
+  let s ← IO.FS.readFile "/proc/self/status"
+  for l in (s.splitOn "\n").map (·.replace "\t" " ") do
+    if l.startsWith "RssAnon" then
+      return ((l.splitOn " ").filterMap (·.toNat?)).headD 0 / 1024
+  return 0
+elab "#ktime " id:ident : command => do
+  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
+  let type := mkApp3 (mkConst ``Eq [1]) (mkConst ``Bool) (mkConst n) (mkConst ``true)
+  let value := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``true)
+  let decl := Declaration.thmDecl { name := n ++ `kt, levelParams := [], type, value }
+  let env ← getEnv
+  let m0 ← rssAnon
+  let t0 ← IO.monoNanosNow
+  let r := env.toKernelEnv.addDeclCore 0 0 decl none
+  let ok := match r with | .ok _ => "ok" | .error _ => "FAIL"
+  let t1 ← IO.monoNanosNow
+  let m1 ← rssAnon
+  logInfo m!"KT {n} {ok} {(t1 - t0) / 1000000} ms  rssAnon {m0} -> {m1} MB"

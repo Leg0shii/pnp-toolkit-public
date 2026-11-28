@@ -1,0 +1,64 @@
+{
+ "step": "L-meta-3969",
+ "title": "Petersen graph minus a vertex, first gate OR(x_0, x_6): no AND/OR/NOT circuit without a NOT gate and with 14 further gates computes the edge function (statement with one vertex split off as a Boolean)",
+ "rows": 24,
+ "inputs": [
+  8949779,
+  467977,
+  1593992,
+  12976960,
+  3236112,
+  5382182,
+  16256000,
+  10846368,
+  120900
+ ],
+ "extra": [
+  16292883
+ ],
+ "ops": [
+  "and",
+  "or"
+ ],
+ "ones_const": true,
+ "gate_bound": 14,
+ "target": 4095,
+ "symmetry": "auto",
+ "statement": {
+  "shape": "fn_nonot2",
+  "nin": 8,
+  "one_rows": [
+   3,
+   6,
+   12,
+   17,
+   34,
+   68,
+   136,
+   80,
+   160,
+   144,
+   257,
+   264
+  ],
+  "zero_rows": [
+   26,
+   37,
+   56,
+   74,
+   105,
+   133,
+   193,
+   274,
+   308,
+   352,
+   388,
+   450
+  ],
+  "inp_defs": "def inpF (b : Bool) (x : Fin 8 \u2192 Bool) : List Bool :=\n  [x 1, x 0, x 4, x 7, x 5, x 2, b, x 6, x 3, x 1 || b]\n\ndef inpOf (a : \u2115) : List Bool := inpF (a.testBit 8) fun (i : Fin 8) => a.testBit \u2191i",
+  "subst": {
+   "INPF": "[x10 1, x10 0, x10 4, x10 7, x10 5, x10 2, Bool.false, x10 6, x10 3, x10 1 || Bool.false]",
+   "INPT": "[x11 1, x11 0, x11 4, x11 7, x11 5, x11 2, Bool.true, x11 6, x11 3, x11 1 || Bool.true]"
+  }
+ }
+}

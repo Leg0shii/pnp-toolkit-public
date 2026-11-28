@@ -1,0 +1,10 @@
+__pycache__/
+build/
+cache/*/search-*.pkl
+data/gaps.json
+dev/*.out
+dev/*.lean
+dev/watch.stop
+.lean.lock
+data/gaps_now.json
+dev/notx/others/

@@ -1,0 +1,1 @@
+{"kind": "step", "src": "predicted L_meta_999999.lean", "ci_s": 932, "ci_note": "gen6 >= 360 KB, gen6p no plan (trivial slice); never fire (Lead d51)", "patch": "patch6", "orig_bytes": 393269, "ci_src": "w6 estimate 200+0.06*rows (patch6 sample of 10, max 7548 rows)"}

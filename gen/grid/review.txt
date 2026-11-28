@@ -1,0 +1,661 @@
+pre.lean:6
+  -   Nat.beq (Nat.land (Nat.land w 4095) (Nat.sub 16777215 d)) 0 &&
+  +   Nat.beq (Nat.land (Nat.land w @@TG@@) (Nat.sub @@ONES@@ d)) 0 &&
+pre.lean:7
+  -   Nat.beq (Nat.land (Nat.land d (Nat.sub 16777215 w)) 16773120) 0
+  +   Nat.beq (Nat.land (Nat.land d (Nat.sub @@ONES@@ w)) @@NM@@) 0
+pre.lean:14
+  - def base12 : List ℕ := 0 :: 16777215 :: base10
+  + def base12 : List ℕ := 0 :: @@ONES@@ :: base10
+pre.lean:16
+  - theorem land_compl (w : ℕ) : w &&& (16777215 - w) = 0 := by
+  + theorem land_compl (w : ℕ) : w &&& (@@ONES@@ - w) = 0 := by
+pre.lean:17
+  -   rcases lt_or_ge w (2 ^ 24) with h | h
+  +   rcases lt_or_ge w (2 ^ @@R@@) with h | h
+pre.lean:20
+  -     have e : 16777215 - w = 2 ^ 24 - (w + 1) := by omega
+  +     have e : @@ONES@@ - w = 2 ^ @@R@@ - (w + 1) := by omega
+pre.lean:23
+  -   · have e : 16777215 - w = 0 := by omega
+  +   · have e : @@ONES@@ - w = 0 := by omega
+pre.lean:28
+  -   have h1 : Nat.land (Nat.land w 4095) (Nat.sub 16777215 w) = 0 := by
+  +   have h1 : Nat.land (Nat.land w @@TG@@) (Nat.sub @@ONES@@ w) = 0 := by
+pre.lean:29
+  -     show (w &&& 4095) &&& (16777215 - w) = 0
+  +     show (w &&& @@TG@@) &&& (@@ONES@@ - w) = 0
+pre.lean:31
+  -   have h2 : Nat.land (Nat.land w (Nat.sub 16777215 w)) 16773120 = 0 := by
+  +   have h2 : Nat.land (Nat.land w (Nat.sub @@ONES@@ w)) @@NM@@ = 0 := by
+pre.lean:32
+  -     show (w &&& (16777215 - w)) &&& 16773120 = 0
+  +     show (w &&& (@@ONES@@ - w)) &&& @@NM@@ = 0
+pre.lean:44
+  -   | done (k : ℕ) : Reach m {4095} k
+  +   | done (k : ℕ) : Reach m {@@TG@@} k
+pre.lean:62
+  - theorem Reach.zero {m : Bool} {D : Finset ℕ} (h : Reach m D 0) : D = {4095} := by
+  + theorem Reach.zero {m : Bool} {D : Finset ℕ} (h : Reach m D 0) : D = {@@TG@@} := by
+pre.lean:67
+  -     D = {4095} ∨ ∃ (u v w : ℕ) (ka kb : Bool), u ∈ D ∧ v ∈ D ∧ (w = u &&& v ∨ w = u ||| v) ∧
+  +     D = {@@TG@@} ∨ ∃ (u v w : ℕ) (ka kb : Bool), u ∈ D ∧ v ∈ D ∧ (w = u &&& v ∨ w = u ||| v) ∧
+pre.lean:78
+  -     D = {4095} ∨ ∃ (u v w : ℕ) (ka kb : Bool), u ∈ D ∧ v ∈ D ∧ (w = u &&& v ∨ w = u ||| v) ∧
+  +     D = {@@TG@@} ∨ ∃ (u v w : ℕ) (ka kb : Bool), u ∈ D ∧ v ∈ D ∧ (w = u &&& v ∨ w = u ||| v) ∧
+pre.lean:109
+  - theorem tb4095 (i : ℕ) : (4095 : ℕ).testBit i = decide (i < 12) := by
+  + theorem tb4095 (i : ℕ) : (@@TG@@ : ℕ).testBit i = decide (i < @@A@@) := by
+pre.lean:110
+  -   have e : (4095 : ℕ) = 2 ^ 12 - 1 := by norm_num
+  +   have e : (@@TG@@ : ℕ) = 2 ^ @@A@@ - 1 := by norm_num
+pre.lean:113
+  - theorem Reach.sep {m : Bool} {D : Finset ℕ} {k : ℕ} (h : Reach m D k) (e i : ℕ) (he : e < 12)
+  + theorem Reach.sep {m : Bool} {D : Finset ℕ} {k : ℕ} (h : Reach m D k) (e i : ℕ) (he : e < @@A@@)
+pre.lean:114
+  -     (hi : 12 ≤ i) : ∃ w ∈ D, w.testBit e = true ∧ w.testBit i = false := by
+  +     (hi : @@A@@ ≤ i) : ∃ w ∈ D, w.testBit e = true ∧ w.testBit i = false := by
+pre.lean:117
+  -     refine ⟨4095, by simp, ?_, ?_⟩
+  +     refine ⟨@@TG@@, by simp, ?_, ?_⟩
+pre.lean:148
+  -   | e + 1 => Nat.lor (cond (tb x e) (Nat.shiftLeft J (Nat.mul 12 e)) 0) (rect x J e)
+  +   | e + 1 => Nat.lor (cond (tb x e) (Nat.shiftLeft J (Nat.mul @@B@@ e)) 0) (rect x J e)
+pre.lean:150
+  - def rectW (x : ℕ) : ℕ := rect x (Nat.xor (Nat.shiftRight x 12) 4095) 12
+  + def rectW (x : ℕ) : ℕ := rect x (Nat.xor (Nat.shiftRight x @@A@@) @@BM@@) @@A@@
+pre.lean:153
+  -     (rect x J n).testBit (12 * e + i) = true := by
+  +     (rect x J n).testBit (@@B@@ * e + i) = true := by
+pre.lean:159
+  -     show ((cond (tb x n) (J <<< (12 * n)) 0) ||| rect x J n).testBit (12 * e + i) = true
+  +     show ((cond (tb x n) (J <<< (@@B@@ * n)) 0) ||| rect x J n).testBit (@@B@@ * e + i) = true
+pre.lean:168
+  - theorem rectW_tb (x e i : ℕ) (he : e < 12) (hi : i < 12) (h1 : x.testBit e = true)
+  + theorem rectW_tb (x e i : ℕ) (he : e < @@A@@) (hi : i < @@B@@) (h1 : x.testBit e = true)
+pre.lean:169
+  -     (h2 : x.testBit (12 + i) = false) : (rectW x).testBit (12 * e + i) = true := by
+  +     (h2 : x.testBit (@@A@@ + i) = false) : (rectW x).testBit (@@B@@ * e + i) = true := by
+pre.lean:170
+  -   apply rect_tb _ _ _ _ 12 e he h1
+  +   apply rect_tb _ _ _ _ @@A@@ e he h1
+pre.lean:171
+  -   show ((x >>> 12) ^^^ 4095).testBit i = true
+  +   show ((x >>> @@A@@) ^^^ @@BM@@).testBit i = true
+pre.lean:175
+  - theorem sep_bit {m : Bool} {D : Finset ℕ} {k : ℕ} (hR : Reach m D k) (p : ℕ) (hp : p < 144) :
+  + theorem sep_bit {m : Bool} {D : Finset ℕ} {k : ℕ} (hR : Reach m D k) (p : ℕ) (hp : p < @@AB@@) :
+pre.lean:177
+  -   obtain ⟨x, hx, h1, h2⟩ := hR.sep (p / 12) (12 + p % 12) (by omega) (by omega)
+  +   obtain ⟨x, hx, h1, h2⟩ := hR.sep (p / @@B@@) (@@A@@ + p % @@B@@) (by omega) (by omega)
+pre.lean:179
+  -   have := rectW_tb x (p / 12) (p % 12) (by omega) (Nat.mod_lt _ (by norm_num)) h1 h2
+  +   have := rectW_tb x (p / @@B@@) (p % @@B@@) (by omega) (Nat.mod_lt _ (by norm_num)) h1 h2
+pre.lean:184
+  - theorem full_eq : full = 2 ^ 144 - 1 := by norm_num [full]
+  + theorem full_eq : full = 2 ^ @@AB@@ - 1 := by norm_num [full]
+pre.lean:188
+  - theorem covR_of (c : ℕ) (h : ∀ p, p < 144 → c.testBit p = true) : covR c = true := by
+  + theorem covR_of (c : ℕ) (h : ∀ p, p < @@AB@@ → c.testBit p = true) : covR c = true := by
+pre.lean:195
+  -     by_cases hp : p < 144
+  +     by_cases hp : p < @@AB@@
+pre.lean:232
+  -   | a :: l => Nat.beq a 4095 && allFinal l
+  +   | a :: l => Nat.beq a @@TG@@ && allFinal l
+pre.lean:234
+  - theorem allFinal_of : ∀ l : List ℕ, (∀ a ∈ l, a = 4095) → allFinal l = true := by
+  + theorem allFinal_of : ∀ l : List ℕ, (∀ a ∈ l, a = @@TG@@) → allFinal l = true := by
+pre.lean:244
+  - theorem notFinal {l : List ℕ} (h : allFinal l = false) : l.toFinset ≠ {4095} := by
+  + theorem notFinal {l : List ℕ} (h : allFinal l = false) : l.toFinset ≠ {@@TG@@} := by
+pre.lean:549
+  -   have hbit : ∀ p, p < 144 → ((rectW w).testBit p = true ∨ (orEx u v l).testBit p = true) ∨
+  +   have hbit : ∀ p, p < @@AB@@ → ((rectW w).testBit p = true ∨ (orEx u v l).testBit p = true) ∨
+pre.lean:567
+  -       (sz = true → False) → (∀ p, p < 144 → c.testBit p = true) → False := by
+  +       (sz = true → False) → (∀ p, p < @@AB@@ → c.testBit p = true) → False := by
+pre.lean:667
+  -   band (Nat.beq (Nat.land (Nat.land w 4095) (Nat.sub 16777215 d)) 0)
+  +   band (Nat.beq (Nat.land (Nat.land w @@TG@@) (Nat.sub @@ONES@@ d)) 0)
+pre.lean:668
+  -     (Nat.beq (Nat.land (Nat.land d (Nat.sub 16777215 w)) 16773120) 0)
+  +     (Nat.beq (Nat.land (Nat.land d (Nat.sub @@ONES@@ w)) @@NM@@) 0)
+pre.lean:698
+  -     (fun e ih => Nat.lor (@Bool.rec (fun _ => ℕ) 0 (Nat.shiftLeft J (Nat.mul 12 e)) (tb' x e)) ih) n
+  +     (fun e ih => Nat.lor (@Bool.rec (fun _ => ℕ) 0 (Nat.shiftLeft J (Nat.mul @@B@@ e)) (tb' x e)) ih) n
+pre.lean:704
+  -     show Nat.lor (@Bool.rec (fun _ => ℕ) 0 (Nat.shiftLeft J (Nat.mul 12 e)) (tb' x e)) (rect' x J e) =
+  +     show Nat.lor (@Bool.rec (fun _ => ℕ) 0 (Nat.shiftLeft J (Nat.mul @@B@@ e)) (tb' x e)) (rect' x J e) =
+pre.lean:705
+  -       Nat.lor (cond (tb x e) (Nat.shiftLeft J (Nat.mul 12 e)) 0) (rect x J e)
+  +       Nat.lor (cond (tb x e) (Nat.shiftLeft J (Nat.mul @@B@@ e)) 0) (rect x J e)
+pre.lean:709
+  - def rectW' (x : ℕ) : ℕ := rect' x (Nat.xor (Nat.shiftRight x 12) 4095) 12
+  + def rectW' (x : ℕ) : ℕ := rect' x (Nat.xor (Nat.shiftRight x @@A@@) @@BM@@) @@A@@
+pre.lean:729
+  -   @List.rec ℕ (fun _ => Bool) true (fun a _ ih => band (Nat.beq a 4095) ih) l
+  +   @List.rec ℕ (fun _ => Bool) true (fun a _ ih => band (Nat.beq a @@TG@@) ih) l
+pre.lean:735
+  -     show band (Nat.beq a 4095) (allFinal' l) = (Nat.beq a 4095 && allFinal l)
+  +     show band (Nat.beq a @@TG@@) (allFinal' l) = (Nat.beq a @@TG@@ && allFinal l)
+pre.lean:955
+  -   | done (H : Finset ℕ) (k : ℕ) : ReachH m H {4095} k
+  +   | done (H : Finset ℕ) (k : ℕ) : ReachH m H {@@TG@@} k
+pre.lean:993
+  -     D = {4095} ∨ ∃ (u v w : ℕ) (ka kb : Bool), u ∈ D ∧ v ∈ D ∧ (w = u &&& v ∨ w = u ||| v) ∧
+  +     D = {@@TG@@} ∨ ∃ (u v w : ℕ) (ka kb : Bool), u ∈ D ∧ v ∈ D ∧ (w = u &&& v ∨ w = u ||| v) ∧
+pre.lean:1007
+  -   | snoc (s : List ℕ) (w : ℕ) : Tr m s → w < 16777216 →
+  +   | snoc (s : List ℕ) (w : ℕ) : Tr m s → w < @@POW@@ →
+pre.lean:1011
+  - theorem Tr.bound {m : Bool} {s : List ℕ} (h : Tr m s) : ∀ x ∈ s, x < 16777216 := by
+  + theorem Tr.bound {m : Bool} {s : List ℕ} (h : Tr m s) : ∀ x ∈ s, x < @@POW@@ := by
+pre.lean:1020
+  - theorem ones_and (v : ℕ) (hv : v < 16777216) : 16777215 &&& v = v := by
+  + theorem ones_and (v : ℕ) (hv : v < @@POW@@) : @@ONES@@ &&& v = v := by
+pre.lean:1021
+  -   have e : (16777215 : ℕ) = 2 ^ 24 - 1 := by norm_num
+  +   have e : (@@ONES@@ : ℕ) = 2 ^ @@R@@ - 1 := by norm_num
+pre.lean:1025
+  - theorem ones_or (v : ℕ) (hv : v < 16777216) : 16777215 ||| v = 16777215 := by
+  + theorem ones_or (v : ℕ) (hv : v < @@POW@@) : @@ONES@@ ||| v = @@ONES@@ := by
+pre.lean:1026
+  -   have e : (16777215 : ℕ) = 2 ^ 24 - 1 := by norm_num
+  +   have e : (@@ONES@@ : ℕ) = 2 ^ @@R@@ - 1 := by norm_num
+pre.lean:1030
+  -   by_cases hi : i < 24
+  +   by_cases hi : i < @@R@@
+pre.lean:1035
+  -         have : (2 : ℕ) ^ 24 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
+  +         have : (2 : ℕ) ^ @@R@@ ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (by omega)
+pre.lean:1039
+  - theorem absorb (S : List ℕ) (h0 : 0 ∈ S) (h1 : 16777215 ∈ S) (hb : ∀ x ∈ S, x < 16777216)
+  + theorem absorb (S : List ℕ) (h0 : 0 ∈ S) (h1 : @@ONES@@ ∈ S) (hb : ∀ x ∈ S, x < @@POW@@)
+pre.lean:1040
+  -     (u v : ℕ) (hu : u ∈ S) (hv : v ∈ S) (hz : u = 0 ∨ u = 16777215 ∨ u = v) :
+  +     (u v : ℕ) (hu : u ∈ S) (hv : v ∈ S) (hz : u = 0 ∨ u = @@ONES@@ ∨ u = v) :
+pre.lean:1047
+  - theorem base12_lt : ∀ x ∈ base12, x < 16777216 := by decide
+  + theorem base12_lt : ∀ x ∈ base12, x < @@POW@@ := by decide
+pre.lean:1049
+  - theorem mem12 {x : ℕ} (h : x ∈ base12) : x = 0 ∨ x = 16777215 ∨ x ∈ base10 := by
+  + theorem mem12 {x : ℕ} (h : x ∈ base12) : x = 0 ∨ x = @@ONES@@ ∨ x ∈ base10 := by
+pre.lean:1069
+  -       have hbd : ∀ x ∈ base12 ++ s, x < 16777216 := by
+  +       have hbd : ∀ x ∈ base12 ++ s, x < @@POW@@ := by
+pre.lean:1075
+  -       have h1 : (16777215 : ℕ) ∈ base12 ++ s := List.mem_append_left _ (by simp [base12])
+  +       have h1 : (@@ONES@@ : ℕ) ∈ base12 ++ s := List.mem_append_left _ (by simp [base12])
+pre.lean:1077
+  -       have hu0 : ¬ (u = 0 ∨ u = 16777215 ∨ u = v) := fun hz => by
+  +       have hu0 : ¬ (u = 0 ∨ u = @@ONES@@ ∨ u = v) := fun hz => by
+pre.lean:1082
+  -       have hv0 : ¬ (v = 0 ∨ v = 16777215) := fun hz => by
+  +       have hv0 : ¬ (v = 0 ∨ v = @@ONES@@) := fun hz => by
+pre.lean:1174
+  -     (hs : Tr m s) (hlen : s.length ≤ n) : 4095 ∉ s := by
+  +     (hs : Tr m s) (hlen : s.length ≤ n) : @@TG@@ ∉ s := by
+pre.lean:1176
+  -   obtain ⟨L0, hL0, hR0⟩ := hs.reach {4095} 0
+  +   obtain ⟨L0, hL0, hR0⟩ := hs.reach {@@TG@@} 0
+pre.lean:1229
+  -     (hf : ∀ e i, e < 12 → 12 ≤ i →
+  +     (hf : ∀ e i, e < @@A@@ → @@A@@ ≤ i →
+pre.lean:1231
+  -     (hr : ∀ e i e' i', e < 12 → e' < 12 → 12 ≤ i → 12 ≤ i' → f e i = f e' i' → f e i' = f e i)
+  +     (hr : ∀ e i e' i', e < @@A@@ → e' < @@A@@ → @@A@@ ≤ i → @@A@@ ≤ i' → f e i = f e' i' → f e i' = f e i)
+pre.lean:1238
+  -       (∀ e i, e < 12 → 12 ≤ i →
+  +       (∀ e i, e < @@A@@ → @@A@@ ≤ i →
+pre.lean:1240
+  -       (∀ e i e' i', e < 12 → e' < 12 → 12 ≤ i → 12 ≤ i' → g e i = g e' i' → g e i' = g e i) := by
+  +       (∀ e i e' i', e < @@A@@ → e' < @@A@@ → @@A@@ ≤ i → @@A@@ ≤ i' → g e i = g e' i' → g e i' = g e i) := by
+pre.lean:1241
+  -   have hg : ∀ e i, e < 12 → 12 ≤ i → f e i = w →
+  +   have hg : ∀ e i, e < @@A@@ → @@A@@ ≤ i → f e i = w →
+pre.lean:1335
+  -       (∀ e i, e < 12 → 12 ≤ i →
+  +       (∀ e i, e < @@A@@ → @@A@@ ≤ i →
+pre.lean:1337
+  -       (∀ e i e' i', e < 12 → e' < 12 → 12 ≤ i → 12 ≤ i' → f e i = f e' i' → f e i' = f e i) := by
+  +       (∀ e i e' i', e < @@A@@ → e' < @@A@@ → @@A@@ ≤ i → @@A@@ ≤ i' → f e i = f e' i' → f e i' = f e i) := by
+pre.lean:1340
+  -     refine ⟨fun _ _ => 4095, ?_, ?_⟩
+  +     refine ⟨fun _ _ => @@TG@@, ?_, ?_⟩
+pre.lean:1423
+  - theorem full_tb (q : ℕ) : full.testBit q = decide (q < 144) := by
+  + theorem full_tb (q : ℕ) : full.testBit q = decide (q < @@AB@@) := by
+pre.lean:1486
+  - theorem rowM_tb (q : ℕ) (h : rowM.testBit q = true) : q < 144 ∧ q % 12 = 0 := by
+  + theorem rowM_tb (q : ℕ) (h : rowM.testBit q = true) : q < @@AB@@ ∧ q % @@B@@ = 0 := by
+pre.lean:1487
+  -   have hlt : q < 144 := by
+  +   have hlt : q < @@AB@@ := by
+pre.lean:1491
+  -       have h1 : rowM < 2 ^ 144 := by norm_num [rowM]
+  +       have h1 : rowM < 2 ^ @@AB@@ := by norm_num [rowM]
+pre.lean:1492
+  -       have h2 : (2 : ℕ) ^ 144 ≤ 2 ^ q := Nat.pow_le_pow_right (by norm_num) (by omega)
+  +       have h2 : (2 : ℕ) ^ @@AB@@ ≤ 2 ^ q := Nat.pow_le_pow_right (by norm_num) (by omega)
+pre.lean:1496
+  -   have hall : ∀ q : ℕ, q < 144 → rowM.testBit q = true → q % 12 = 0 := by decide +kernel
+  +   have hall : ∀ q : ℕ, q < @@AB@@ → rowM.testBit q = true → q % @@B@@ = 0 := by decide +kernel
+pre.lean:1501
+  - def colsOf (p : ℕ) : ℕ := Nat.land (orS (orS (orS (orS p 96) 48) 24) 12) 4095
+  + def colsOf (p : ℕ) : ℕ := Nat.land (orS (orS (orS (orS p @@B8@@) @@B4@@) @@B2@@) @@B@@) @@BM@@
+pre.lean:1505
+  -     (orSL (orSL (orSL (orSL (colsOf p) 96) 48) 24) 12)
+  +     (orSL (orSL (orSL (orSL (colsOf p) @@B8@@) @@B4@@) @@B2@@) @@B@@)
+pre.lean:1510
+  -     (q < 144 ∧ q % 12 = 0) ∧ ∃ j, j < 12 ∧ p.testBit (j + q) = true := by
+  +     (q < @@AB@@ ∧ q % @@B@@ = 0) ∧ ∃ j, j < @@B@@ ∧ p.testBit (j + q) = true := by
+pre.lean:1524
+  -     q < 12 ∧ ∃ j, j < 16 ∧ p.testBit (12 * j + q) = true := by
+  +     q < @@B@@ ∧ ∃ j, j < 16 ∧ p.testBit (@@B@@ * j + q) = true := by
+pre.lean:1528
+  -   have h0 : ∀ q, p.testBit q = true → ∃ j, j < 1 ∧ p.testBit (12 * j + q) = true :=
+  +   have h0 : ∀ q, p.testBit q = true → ∃ j, j < 1 ∧ p.testBit (@@B@@ * j + q) = true :=
+pre.lean:1530
+  -   have h1 := orS_ex 12 p _ 1 8 h0
+  +   have h1 := orS_ex @@B@@ p _ 1 8 h0
+pre.lean:1531
+  -   have h2 := orS_ex 12 p _ _ 4 h1
+  +   have h2 := orS_ex @@B@@ p _ _ 4 h1
+pre.lean:1532
+  -   have h3 := orS_ex 12 p _ _ 2 h2
+  +   have h3 := orS_ex @@B@@ p _ _ 2 h2
+pre.lean:1533
+  -   have h4 := orS_ex 12 p _ _ 1 h3
+  +   have h4 := orS_ex @@B@@ p _ _ 1 h3
+pre.lean:1537
+  - theorem hullC_spec (p : ℕ) (hp : ∀ q, p.testBit q = true → q < 144) (q : ℕ)
+  + theorem hullC_spec (p : ℕ) (hp : ∀ q, p.testBit q = true → q < @@AB@@) (q : ℕ)
+pre.lean:1539
+  -     q < 144 ∧ ∃ i e', i < 12 ∧ e' < 12 ∧ p.testBit (12 * (q / 12) + i) = true ∧
+  +     q < @@AB@@ ∧ ∃ i e', i < @@B@@ ∧ e' < @@A@@ ∧ p.testBit (@@B@@ * (q / @@B@@) + i) = true ∧
+pre.lean:1540
+  -       p.testBit (12 * e' + q % 12) = true := by
+  +       p.testBit (@@B@@ * e' + q % @@B@@) = true := by
+pre.lean:1554
+  -       ∃ j, j < 1 ∧ 12 * j ≤ q ∧ (colsOf p).testBit (q - 12 * j) = true :=
+  +       ∃ j, j < 1 ∧ @@B@@ * j ≤ q ∧ (colsOf p).testBit (q - @@B@@ * j) = true :=
+pre.lean:1556
+  -   have c1 := orSL_ex 12 (colsOf p) _ 1 8 c0
+  +   have c1 := orSL_ex @@B@@ (colsOf p) _ 1 8 c0
+pre.lean:1557
+  -   have c2 := orSL_ex 12 (colsOf p) _ _ 4 c1
+  +   have c2 := orSL_ex @@B@@ (colsOf p) _ _ 4 c1
+pre.lean:1558
+  -   have c3 := orSL_ex 12 (colsOf p) _ _ 2 c2
+  +   have c3 := orSL_ex @@B@@ (colsOf p) _ _ 2 c2
+pre.lean:1559
+  -   have c4 := orSL_ex 12 (colsOf p) _ _ 1 c3
+  +   have c4 := orSL_ex @@B@@ (colsOf p) _ _ 1 c3
+pre.lean:1562
+  -   have e1 : i + (q - 1 * j) = 12 * (q / 12) + i := by omega
+  +   have e1 : i + (q - 1 * j) = @@B@@ * (q / @@B@@) + i := by omega
+pre.lean:1563
+  -   have e2 : q - 12 * j' = q % 12 := by omega
+  +   have e2 : q - @@B@@ * j' = q % @@B@@ := by omega
+pre.lean:1570
+  -     q < 144 ∧ ∃ i e', i < 12 ∧ e' < 12 ∧ p.testBit (12 * (q / 12) + i) = true ∧
+  +     q < @@AB@@ ∧ ∃ i e', i < @@B@@ ∧ e' < @@A@@ ∧ p.testBit (@@B@@ * (q / @@B@@) + i) = true ∧
+pre.lean:1571
+  -       p.testBit (12 * e' + q % 12) = true := by
+  +       p.testBit (@@B@@ * e' + q % @@B@@) = true := by
+pre.lean:1572
+  -   have hp : ∀ q, (Nat.land p full).testBit q = true → q < 144 := by
+  +   have hp : ∀ q, (Nat.land p full).testBit q = true → q < @@AB@@ := by
+pre.lean:1600
+  -   ∀ e i e' i' : ℕ, e < 12 → i < 12 → e' < 12 → i' < 12 →
+  +   ∀ e i e' i' : ℕ, e < @@A@@ → i < @@B@@ → e' < @@A@@ → i' < @@B@@ →
+pre.lean:1601
+  -     R (12 * e + i) → R (12 * e' + i') → R (12 * e + i')
+  +     R (@@B@@ * e + i) → R (@@B@@ * e' + i') → R (@@B@@ * e + i')
+pre.lean:1605
+  -   bnd : ∀ z ∈ zs, ∀ q, z.1 q → q < 144
+  +   bnd : ∀ z ∈ zs, ∀ q, z.1 q → q < @@AB@@
+pre.lean:1607
+  -   cov : ∀ q, q < 144 → ∃ z ∈ zs, z.1 q
+  +   cov : ∀ q, q < @@AB@@ → ∃ z ∈ zs, z.1 q
+pre.lean:1637
+  -   have key : ∀ x, x < 144 →
+  +   have key : ∀ x, x < @@AB@@ →
+pre.lean:1653
+  -   have h3 := hP.rect z hz (q / 12) i e' (q % 12) (by omega) hi he' (Nat.mod_lt _ (by norm_num))
+  +   have h3 := hP.rect z hz (q / @@B@@) i e' (q % @@B@@) (by omega) hi he' (Nat.mod_lt _ (by norm_num))
+pre.lean:1713
+  -   refine ⟨l.map (fun w => ((fun q => q < 144 ∧ f (q / 12) (12 + q % 12) = w), rectW w)), ?_, ?_⟩
+  +   refine ⟨l.map (fun w => ((fun q => q < @@AB@@ ∧ f (q / @@B@@) (@@A@@ + q % @@B@@) = w), rectW w)), ?_, ?_⟩
+pre.lean:1720
+  -       have h1' : f ((12 * e + i) / 12) (12 + (12 * e + i) % 12) = w := h1.2
+  +       have h1' : f ((@@B@@ * e + i) / @@B@@) (@@A@@ + (@@B@@ * e + i) % @@B@@) = w := h1.2
+pre.lean:1721
+  -       have h2' : f ((12 * e' + i') / 12) (12 + (12 * e' + i') % 12) = w := h2.2
+  +       have h2' : f ((@@B@@ * e' + i') / @@B@@) (@@A@@ + (@@B@@ * e' + i') % @@B@@) = w := h2.2
+pre.lean:1722
+  -       have e1 : (12 * e + i) / 12 = e := by omega
+  +       have e1 : (@@B@@ * e + i) / @@B@@ = e := by omega
+pre.lean:1723
+  -       have e2 : (12 * e + i) % 12 = i := by omega
+  +       have e2 : (@@B@@ * e + i) % @@B@@ = i := by omega
+pre.lean:1724
+  -       have e3 : (12 * e' + i') / 12 = e' := by omega
+  +       have e3 : (@@B@@ * e' + i') / @@B@@ = e' := by omega
+pre.lean:1725
+  -       have e4 : (12 * e' + i') % 12 = i' := by omega
+  +       have e4 : (@@B@@ * e' + i') % @@B@@ = i' := by omega
+pre.lean:1726
+  -       have e5 : (12 * e + i') / 12 = e := by omega
+  +       have e5 : (@@B@@ * e + i') / @@B@@ = e := by omega
+pre.lean:1727
+  -       have e6 : (12 * e + i') % 12 = i' := by omega
+  +       have e6 : (@@B@@ * e + i') % @@B@@ = i' := by omega
+pre.lean:1730
+  -       show 12 * e + i' < 144 ∧ f ((12 * e + i') / 12) (12 + (12 * e + i') % 12) = w
+  +       show @@B@@ * e + i' < @@AB@@ ∧ f ((@@B@@ * e + i') / @@B@@) (@@A@@ + (@@B@@ * e + i') % @@B@@) = w
+pre.lean:1732
+  -       exact ⟨by omega, (hr e (12 + i) e' (12 + i') he he' (by omega) (by omega)
+  +       exact ⟨by omega, (hr e (@@A@@ + i) e' (@@A@@ + i') he he' (by omega) (by omega)
+pre.lean:1740
+  -       have h := (hf (q / 12) (12 + q % 12) (by omega) (by omega)).1
+  +       have h := (hf (q / @@B@@) (@@A@@ + q % @@B@@) (by omega) (by omega)).1
+pre.lean:1744
+  -       have hq1 : q < 144 := hq.1
+  +       have hq1 : q < @@AB@@ := hq.1
+pre.lean:1745
+  -       have hq2 : f (q / 12) (12 + q % 12) = w := hq.2
+  +       have hq2 : f (q / @@B@@) (@@A@@ + q % @@B@@) = w := hq.2
+pre.lean:1746
+  -       have h := hf (q / 12) (12 + q % 12) (by omega) (by omega)
+  +       have h := hf (q / @@B@@) (@@A@@ + q % @@B@@) (by omega) (by omega)
+pre.lean:1748
+  -       have h3 := rectW_tb w (q / 12) (q % 12) (by omega) (Nat.mod_lt _ (by norm_num)) h.2.1 h.2.2
+  +       have h3 := rectW_tb w (q / @@B@@) (q % @@B@@) (by omega) (Nat.mod_lt _ (by norm_num)) h.2.1 h.2.2
+pre.lean:1828
+  -   own : ∀ e i, e < 12 → 12 ≤ i → f e i ∈ D ∧ env (f e i) e i
+  +   own : ∀ e i, e < @@A@@ → @@A@@ ≤ i → f e i ∈ D ∧ env (f e i) e i
+pre.lean:1837
+  - theorem ks_done : KS {4095} 0 (fun _ _ => 4095) (fun _ e i => Pc 4095 e i) (fun _ => 0)
+  + theorem ks_done : KS {@@TG@@} 0 (fun _ _ => @@TG@@) (fun _ e i => Pc @@TG@@ e i) (fun _ => 0)
+pre.lean:1844
+  -   · intro x _; exact pc_rect 4095
+  +   · intro x _; exact pc_rect @@TG@@
+pre.lean:2147
+  -   own : ∀ q, q < 144 → ∃ x ∈ l, Env x q
+  +   own : ∀ q, q < @@AB@@ → ∃ x ∈ l, Env x q
+pre.lean:2149
+  -   envB : ∀ x ∈ l, ∀ q, Env x q → q < 144 ∧ (rectW x).testBit q = true
+  +   envB : ∀ x ∈ l, ∀ q, Env x q → q < @@AB@@ ∧ (rectW x).testBit q = true
+pre.lean:2157
+  -     IsRect (fun q => q < 144 ∧ S (q / 12) (12 + q % 12)) := by
+  +     IsRect (fun q => q < @@AB@@ ∧ S (q / @@B@@) (@@A@@ + q % @@B@@)) := by
+pre.lean:2159
+  -   have h1' : S ((12 * e + i) / 12) (12 + (12 * e + i) % 12) := h1.2
+  +   have h1' : S ((@@B@@ * e + i) / @@B@@) (@@A@@ + (@@B@@ * e + i) % @@B@@) := h1.2
+pre.lean:2160
+  -   have h2' : S ((12 * e' + i') / 12) (12 + (12 * e' + i') % 12) := h2.2
+  +   have h2' : S ((@@B@@ * e' + i') / @@B@@) (@@A@@ + (@@B@@ * e' + i') % @@B@@) := h2.2
+pre.lean:2161
+  -   have e1 : (12 * e + i) / 12 = e := by omega
+  +   have e1 : (@@B@@ * e + i) / @@B@@ = e := by omega
+pre.lean:2162
+  -   have e2 : (12 * e + i) % 12 = i := by omega
+  +   have e2 : (@@B@@ * e + i) % @@B@@ = i := by omega
+pre.lean:2163
+  -   have e3 : (12 * e' + i') / 12 = e' := by omega
+  +   have e3 : (@@B@@ * e' + i') / @@B@@ = e' := by omega
+pre.lean:2164
+  -   have e4 : (12 * e' + i') % 12 = i' := by omega
+  +   have e4 : (@@B@@ * e' + i') % @@B@@ = i' := by omega
+pre.lean:2165
+  -   have e5 : (12 * e + i') / 12 = e := by omega
+  +   have e5 : (@@B@@ * e + i') / @@B@@ = e := by omega
+pre.lean:2166
+  -   have e6 : (12 * e + i') % 12 = i' := by omega
+  +   have e6 : (@@B@@ * e + i') % @@B@@ = i' := by omega
+pre.lean:2169
+  -   show 12 * e + i' < 144 ∧ S ((12 * e + i') / 12) (12 + (12 * e + i') % 12)
+  +   show @@B@@ * e + i' < @@AB@@ ∧ S ((@@B@@ * e + i') / @@B@@) (@@A@@ + (@@B@@ * e + i') % @@B@@)
+pre.lean:2173
+  - theorem pc_bit (x q : ℕ) (hq : q < 144) (h : Pc x (q / 12) (12 + q % 12)) :
+  + theorem pc_bit (x q : ℕ) (hq : q < @@AB@@) (h : Pc x (q / @@B@@) (@@A@@ + q % @@B@@)) :
+pre.lean:2175
+  -   have h3 := rectW_tb x (q / 12) (q % 12) (by omega) (Nat.mod_lt _ (by norm_num)) h.1 h.2
+  +   have h3 := rectW_tb x (q / @@B@@) (q % @@B@@) (by omega) (Nat.mod_lt _ (by norm_num)) h.1 h.2
+pre.lean:2180
+  -     MS l j (fun x q => q < 144 ∧ env x (q / 12) (12 + q % 12)) c
+  +     MS l j (fun x q => q < @@AB@@ ∧ env x (q / @@B@@) (@@A@@ + q % @@B@@)) c
+pre.lean:2181
+  -       (fun n q => q < 144 ∧ Pi n (q / 12) (12 + q % 12)) := by
+  +       (fun n q => q < @@AB@@ ∧ Pi n (q / @@B@@) (@@A@@ + q % @@B@@)) := by
+pre.lean:2184
+  -     obtain ⟨h1, h2⟩ := h.own (q / 12) (12 + q % 12) (by omega) (by omega)
+  +     obtain ⟨h1, h2⟩ := h.own (q / @@B@@) (@@A@@ + q % @@B@@) (by omega) (by omega)
+pre.lean:2207
+  -   have key : ∀ x, x < 144 →
+  +   have key : ∀ x, x < @@AB@@ →
+pre.lean:2223
+  -   have h3 := hM.envR y hy (q / 12) i e' (q % 12) (by omega) hi he' (Nat.mod_lt _ (by norm_num))
+  +   have h3 := hM.envR y hy (q / @@B@@) i e' (q % @@B@@) (by omega) hi he' (Nat.mod_lt _ (by norm_num))
+pre.lean:2252
+  -     have h3 := hM.piR i (q / 12) a e' (q % 12) (by omega) ha he' (Nat.mod_lt _ (by norm_num))
+  +     have h3 := hM.piR i (q / @@B@@) a e' (q % @@B@@) (by omega) ha he' (Nat.mod_lt _ (by norm_num))
+pre.lean:2267
+  - def fld (x i : ℕ) : ℕ := Nat.land (Nat.shiftRight x (Nat.mul 144 i)) full
+  + def fld (x i : ℕ) : ℕ := Nat.land (Nat.shiftRight x (Nat.mul @@AB@@ i)) full
+pre.lean:2269
+  - def put (x i v : ℕ) : ℕ := Nat.lor x (Nat.shiftLeft v (Nat.mul 144 i))
+  + def put (x i v : ℕ) : ℕ := Nat.lor x (Nat.shiftLeft v (Nat.mul @@AB@@ i))
+pre.lean:2530
+  -     (fld x i).testBit q = (x.testBit (144 * i + q) && decide (q < 144)) := by
+  +     (fld x i).testBit q = (x.testBit (@@AB@@ * i + q) && decide (q < @@AB@@)) := by
+pre.lean:2533
+  -   show ((x >>> (144 * i)).testBit q && decide (q < 144)) = _
+  +   show ((x >>> (@@AB@@ * i)).testBit q && decide (q < @@AB@@)) = _
+pre.lean:2537
+  -     (put x i v).testBit r = (x.testBit r || (decide (144 * i ≤ r) && v.testBit (r - 144 * i))) := by
+  +     (put x i v).testBit r = (x.testBit r || (decide (@@AB@@ * i ≤ r) && v.testBit (r - @@AB@@ * i))) := by
+pre.lean:2540
+  -   show (x.testBit r || (v <<< (144 * i)).testBit r) = _
+  +   show (x.testBit r || (v <<< (@@AB@@ * i)).testBit r) = _
+pre.lean:2543
+  - theorem fld_lt (x i q : ℕ) (h : (fld x i).testBit q = true) : q < 144 := by
+  + theorem fld_lt (x i q : ℕ) (h : (fld x i).testBit q = true) : q < @@AB@@ := by
+pre.lean:2551
+  - theorem fld_put_same (x i v q : ℕ) (hv : ∀ r, v.testBit r = true → r < 144) :
+  + theorem fld_put_same (x i v q : ℕ) (hv : ∀ r, v.testBit r = true → r < @@AB@@) :
+pre.lean:2554
+  -   have e : 144 * i + q - 144 * i = q := by omega
+  +   have e : @@AB@@ * i + q - @@AB@@ * i = q := by omega
+pre.lean:2555
+  -   have e2 : decide (144 * i ≤ 144 * i + q) = true := decide_eq_true (by omega)
+  +   have e2 : decide (@@AB@@ * i ≤ @@AB@@ * i + q) = true := decide_eq_true (by omega)
+pre.lean:2559
+  -   · have e3 : decide (q < 144) = true := decide_eq_true (hv q h)
+  +   · have e3 : decide (q < @@AB@@) = true := decide_eq_true (hv q h)
+pre.lean:2563
+  - theorem fld_put_ne (x i j v q : ℕ) (hv : ∀ r, v.testBit r = true → r < 144) (hij : j ≠ i) :
+  + theorem fld_put_ne (x i j v q : ℕ) (hv : ∀ r, v.testBit r = true → r < @@AB@@) (hij : j ≠ i) :
+pre.lean:2566
+  -   by_cases hq : q < 144
+  +   by_cases hq : q < @@AB@@
+pre.lean:2567
+  -   · have e : (decide (144 * i ≤ 144 * j + q) && v.testBit (144 * j + q - 144 * i)) = false := by
+  +   · have e : (decide (@@AB@@ * i ≤ @@AB@@ * j + q) && v.testBit (@@AB@@ * j + q - @@AB@@ * i)) = false := by
+pre.lean:2568
+  -       by_cases hle : 144 * i ≤ 144 * j + q
+  +       by_cases hle : @@AB@@ * i ≤ @@AB@@ * j + q
+pre.lean:2569
+  -       · have hb : v.testBit (144 * j + q - 144 * i) = false := by
+  +       · have hb : v.testBit (@@AB@@ * j + q - @@AB@@ * i) = false := by
+pre.lean:2570
+  -           cases hc : v.testBit (144 * j + q - 144 * i)
+  +           cases hc : v.testBit (@@AB@@ * j + q - @@AB@@ * i)
+pre.lean:2682
+  -     have bh : ∀ r, (fld it.1 1).testBit r = true → r < 144 := fun r => fld_lt _ _ r
+  +     have bh : ∀ r, (fld it.1 1).testBit r = true → r < @@AB@@ := fun r => fld_lt _ _ r
+pre.lean:2683
+  -     have ba : ∀ r, (fld it.1 0).testBit r = true → r < 144 := fun r => fld_lt _ _ r
+  +     have ba : ∀ r, (fld it.1 0).testBit r = true → r < @@AB@@ := fun r => fld_lt _ _ r
+pre.lean:2684
+  -     have bH : ∀ r, (hull (Nat.lor (fld us it.2) (fld it.1 1))).testBit r = true → r < 144 :=
+  +     have bH : ∀ r, (hull (Nat.lor (fld us it.2) (fld it.1 1))).testBit r = true → r < @@AB@@ :=
+pre.lean:2867
+  -   have e : 144 * 1 + q - 144 * 1 = q := by omega
+  +   have e : @@AB@@ * 1 + q - @@AB@@ * 1 = q := by omega
+pre.lean:2868
+  -   have e1 : decide (144 * 1 + q < 144) = false := decide_eq_false (by omega)
+  +   have e1 : decide (@@AB@@ * 1 + q < @@AB@@) = false := decide_eq_false (by omega)
+pre.lean:2872
+  - theorem item_tb0 (a h q : ℕ) (hq : q < 144) (ha : a.testBit q = true) :
+  + theorem item_tb0 (a h q : ℕ) (hq : q < @@AB@@) (ha : a.testBit q = true) :
+pre.lean:2875
+  -   have e : 144 * 0 + q = q := by omega
+  +   have e : @@AB@@ * 0 + q = q := by omega
+pre.lean:2958
+  -     have hq144 : q < 144 := (hull_spec U q hUq).1
+  +     have hq144 : q < @@AB@@ := (hull_spec U q hUq).1
+pre.lean:3006
+  -   ∃ p : ℕ → ℕ, (∀ j, ∃ i, p i = j) ∧ (∀ i, p i < 12 ↔ i < 12) ∧ (∀ i, p i < 24 ↔ i < 24) ∧
+  +   ∃ p : ℕ → ℕ, (∀ j, ∃ i, p i = j) ∧ (∀ i, p i < @@A@@ ↔ i < @@A@@) ∧ (∀ i, p i < @@R@@ ↔ i < @@R@@) ∧
+pre.lean:3034
+  - theorem dsw_perm (mk d : ℕ) (h1 : mk < 16777216)
+  + theorem dsw_perm (mk d : ℕ) (h1 : mk < @@POW@@)
+pre.lean:3035
+  -     (h2 : ∀ i, i < 24 → mk.testBit i = true →
+  +     (h2 : ∀ i, i < @@R@@ → mk.testBit i = true →
+pre.lean:3036
+  -       (i + d < 12 ∨ (12 ≤ i ∧ i + d < 24)) ∧ mk.testBit (i + d) = false) : BitPerm (dsw mk d) := by
+  +       (i + d < @@A@@ ∨ (@@A@@ ≤ i ∧ i + d < @@R@@)) ∧ mk.testBit (i + d) = false) : BitPerm (dsw mk d) := by
+pre.lean:3037
+  -   have hm : ∀ i, mk.testBit i = true → i < 24 := by
+  +   have hm : ∀ i, mk.testBit i = true → i < @@R@@ := by
+pre.lean:3045
+  -       (i + d < 12 ∨ (12 ≤ i ∧ i + d < 24)) ∧ mk.testBit (i + d) = false :=
+  +       (i + d < @@A@@ ∨ (@@A@@ ≤ i ∧ i + d < @@R@@)) ∧ mk.testBit (i + d) = false :=
+pre.lean:3148
+  - theorem BitPerm.target {f : ℕ → ℕ} (hf : BitPerm f) : f 4095 = 4095 := by
+  + theorem BitPerm.target {f : ℕ → ℕ} (hf : BitPerm f) : f @@TG@@ = @@TG@@ := by
+pre.lean:3155
+  - theorem tbOnes (i : ℕ) : (16777215 : ℕ).testBit i = decide (i < 24) := by
+  + theorem tbOnes (i : ℕ) : (@@ONES@@ : ℕ).testBit i = decide (i < @@R@@) := by
+pre.lean:3156
+  -   have e : (16777215 : ℕ) = 2 ^ 24 - 1 := by norm_num
+  +   have e : (@@ONES@@ : ℕ) = 2 ^ @@R@@ - 1 := by norm_num
+pre.lean:3159
+  - theorem BitPerm.ones {f : ℕ → ℕ} (hf : BitPerm f) : f 16777215 = 16777215 := by
+  + theorem BitPerm.ones {f : ℕ → ℕ} (hf : BitPerm f) : f @@ONES@@ = @@ONES@@ := by
+pre.lean:3166
+  - theorem BitPerm.hi {f : ℕ → ℕ} (hf : BitPerm f) : f 16773120 = 16773120 := by
+  + theorem BitPerm.hi {f : ℕ → ℕ} (hf : BitPerm f) : f @@NM@@ = @@NM@@ := by
+pre.lean:3167
+  -   have e : (16773120 : ℕ) = 16777215 ^^^ 4095 := by decide
+  +   have e : (@@NM@@ : ℕ) = @@ONES@@ ^^^ @@TG@@ := by decide
+pre.lean:3170
+  - theorem lt24_iff (x : ℕ) : x < 16777216 ↔ ∀ i, 24 ≤ i → x.testBit i = false := by
+  + theorem lt24_iff (x : ℕ) : x < @@POW@@ ↔ ∀ i, @@R@@ ≤ i → x.testBit i = false := by
+pre.lean:3171
+  -   have e : (16777216 : ℕ) = 2 ^ 24 := by norm_num
+  +   have e : (@@POW@@ : ℕ) = 2 ^ @@R@@ := by norm_num
+pre.lean:3179
+  - theorem BitPerm.lt {f : ℕ → ℕ} (hf : BitPerm f) (x : ℕ) : f x < 16777216 ↔ x < 16777216 := by
+  + theorem BitPerm.lt {f : ℕ → ℕ} (hf : BitPerm f) (x : ℕ) : f x < @@POW@@ ↔ x < @@POW@@ := by
+pre.lean:3197
+  - theorem sub_xor (d : ℕ) (h : d < 16777216) : 16777215 - d = 16777215 ^^^ d := by
+  + theorem sub_xor (d : ℕ) (h : d < @@POW@@) : @@ONES@@ - d = @@ONES@@ ^^^ d := by
+pre.lean:3198
+  -   have e : 16777215 - d = 2 ^ 24 - (d + 1) := by omega
+  +   have e : @@ONES@@ - d = 2 ^ @@R@@ - (d + 1) := by omega
+pre.lean:3199
+  -   have h' : d < 2 ^ 24 := by omega
+  +   have h' : d < 2 ^ @@R@@ := by omega
+pre.lean:3203
+  -   by_cases hi : i < 24
+  +   by_cases hi : i < @@R@@
+pre.lean:3209
+  - theorem BitPerm.sub {f : ℕ → ℕ} (hf : BitPerm f) (d : ℕ) : f (16777215 - d) = 16777215 - f d := by
+  + theorem BitPerm.sub {f : ℕ → ℕ} (hf : BitPerm f) (d : ℕ) : f (@@ONES@@ - d) = @@ONES@@ - f d := by
+pre.lean:3210
+  -   by_cases h : d < 16777216
+  +   by_cases h : d < @@POW@@
+pre.lean:3212
+  -   · have h2 : ¬ f d < 16777216 := fun hc => h ((hf.lt d).mp hc)
+  +   · have h2 : ¬ f d < @@POW@@ := fun hc => h ((hf.lt d).mp hc)
+pre.lean:3213
+  -     have e1 : 16777215 - d = 0 := by omega
+  +     have e1 : @@ONES@@ - d = 0 := by omega
+pre.lean:3214
+  -     have e2 : 16777215 - f d = 0 := by omega
+  +     have e2 : @@ONES@@ - f d = 0 := by omega
+pre.lean:3227
+  -   have e1 : Nat.land (Nat.land (f w) 4095) (Nat.sub 16777215 (f d)) =
+  +   have e1 : Nat.land (Nat.land (f w) @@TG@@) (Nat.sub @@ONES@@ (f d)) =
+pre.lean:3228
+  -       f (Nat.land (Nat.land w 4095) (Nat.sub 16777215 d)) := by
+  +       f (Nat.land (Nat.land w @@TG@@) (Nat.sub @@ONES@@ d)) := by
+pre.lean:3229
+  -     show (f w &&& 4095) &&& (16777215 - f d) = f ((w &&& 4095) &&& (16777215 - d))
+  +     show (f w &&& @@TG@@) &&& (@@ONES@@ - f d) = f ((w &&& @@TG@@) &&& (@@ONES@@ - d))
+pre.lean:3231
+  -   have e2 : Nat.land (Nat.land (f d) (Nat.sub 16777215 (f w))) 16773120 =
+  +   have e2 : Nat.land (Nat.land (f d) (Nat.sub @@ONES@@ (f w))) @@NM@@ =
+pre.lean:3232
+  -       f (Nat.land (Nat.land d (Nat.sub 16777215 w)) 16773120) := by
+  +       f (Nat.land (Nat.land d (Nat.sub @@ONES@@ w)) @@NM@@) := by
+pre.lean:3233
+  -     show (f d &&& (16777215 - f w)) &&& 16773120 = f ((d &&& (16777215 - w)) &&& 16773120)
+  +     show (f d &&& (@@ONES@@ - f w)) &&& @@NM@@ = f ((d &&& (@@ONES@@ - w)) &&& @@NM@@)
+pre.lean PATCH x1
+  - def rowsOf (p : ℕ) : ℕ := Nat.land (orS (orS (orS (orS p 6) 3) 1) 1) rowM
+  + def rowsOf (p : ℕ) : ℕ := Nat.land (orS (orS (orS (orS p @@F1@@) @@F2@@) @@F3@@) @@F4@@) rowM
+pre.lean PATCH x1
+  -   Nat.land (orSL (orSL (orSL (orSL (rowsOf p) 6) 3) 1) 1)
+  +   Nat.land (orSL (orSL (orSL (orSL (rowsOf p) @@F1@@) @@F2@@) @@F3@@) @@F4@@)
+pre.lean PATCH x1
+  -   have h1 := orS_ex 1 p _ 1 6 h0
+      have h2 := orS_ex 1 p _ _ 3 h1
+      have h3 := orS_ex 1 p _ _ 1 h2
+      have h4 := orS_ex 1 p _ _ 1 h3
+    
+  +   have h1 := orS_ex 1 p _ 1 @@F1@@ h0
+      have h2 := orS_ex 1 p _ _ @@F2@@ h1
+      have h3 := orS_ex 1 p _ _ @@F3@@ h2
+      have h4 := orS_ex 1 p _ _ @@F4@@ h3
+    
+pre.lean PATCH x1
+  -   have r1 := orSL_ex 1 (rowsOf p) _ 1 6 r0
+      have r2 := orSL_ex 1 (rowsOf p) _ _ 3 r1
+      have r3 := orSL_ex 1 (rowsOf p) _ _ 1 r2
+      have r4 := orSL_ex 1 (rowsOf p) _ _ 1 r3
+    
+  +   have r1 := orSL_ex 1 (rowsOf p) _ 1 @@F1@@ r0
+      have r2 := orSL_ex 1 (rowsOf p) _ _ @@F2@@ r1
+      have r3 := orSL_ex 1 (rowsOf p) _ _ @@F3@@ r2
+      have r4 := orSL_ex 1 (rowsOf p) _ _ @@F4@@ r3
+    
+pre.lean PATCH x1
+  - def full : ℕ := 22300745198530623141535718272648361505980415
+  + def full : ℕ := @@FULL@@
+pre.lean PATCH x1
+  - def rowM : ℕ := 5445847423328601499764522166702896582657
+  + def rowM : ℕ := @@ROWM@@
+pre.lean PATCH x1
+  - theorem Reach.sep {m : Bool}
+  + @@TBCOLDEF@@theorem Reach.sep {m : Bool}
+pre.lean PATCH x1
+  -   rw [Nat.testBit_xor, Nat.testBit_shiftRight, h2, tb4095]
+  +   rw [Nat.testBit_xor, Nat.testBit_shiftRight, h2, @@TBCOL@@]
+pre.lean PATCH x1
+  -   rw [tb_land, Bool.and_eq_true, tb4095, decide_eq_true_eq] at h
+  +   rw [tb_land, Bool.and_eq_true, @@TBCOL@@, decide_eq_true_eq] at h
+bridge.lean:64
+  - theorem lay_lt (x : BitVec @@ROWS@@) : lay x < 16777216 := by
+  + theorem lay_lt (x : BitVec @@ROWS@@) : lay x < @@POW@@ := by
+bridge.lean:68
+  -   have e2 : (2 : ℕ) ^ @@ROWS@@ = 16777216 := by norm_num
+  +   have e2 : (2 : ℕ) ^ @@ROWS@@ = @@POW@@ := by norm_num
+bridge.lean:77
+  - theorem lay_target : lay @@TARGETS@@ = 4095 := by decide +kernel
+  + theorem lay_target : lay @@TARGETS@@ = @@TG@@ := by decide +kernel

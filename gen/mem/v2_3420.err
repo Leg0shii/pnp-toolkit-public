@@ -1,0 +1,31 @@
+checker stage: started t=0s
+checker stage: build lock taken t=0s
+checker stage: building the verifier t=0s
+checker stage: building the file and the definitions root t=4s
+checker stage: verifier reading the built file t=162s
+warning: batteries: repository has local changes:
+  /home/pnp/pnp-desk/checkrun/tree/lean/.lake/packages/batteries
+	Command being timed: "/home/pnp/pnp-toolkit/lcap.sh 14 taskset -c 0,1 env HOME=/home/pnp LANG=C.UTF-8 PATH=/home/pnp/.elan/toolchains/leanprover--lean4---v4.36.0/bin:/home/pnp/pnp-desk/checkrun/node/bin:/usr/bin:/bin timeout 2700 /home/pnp/pnp-desk/checkrun/node/bin/node tools/check-lean.mjs lean/PEqualNP/Outside/L_meta_3420.lean /home/pnp/pnp-desk/checkrun/stmt_L-meta-3420.txt check"
+	User time (seconds): 295.74
+	System time (seconds): 21.12
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:21.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 12147288
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 115187
+	Minor (reclaiming a frame) page faults: 6147324
+	Voluntary context switches: 1488911
+	Involuntary context switches: 6990
+	Swaps: 0
+	File system inputs: 16020464
+	File system outputs: 65520
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+memprof: peak anon 5.90 GB at t=314.448s, peak file-backed 6.76 GB, samples 557

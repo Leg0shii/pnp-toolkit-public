@@ -1,0 +1,1 @@
+{"kind": "step", "src": "predicted L_meta_900333.lean", "check": "failed", "why": "root-target bug (slice target is an input word), w5 rootfix 2026-11-26"}

@@ -1,0 +1,17 @@
+minimal ones 22 maximal zeros 14
+(0, 0) ones 6 zeros 8
+(0, 1) ones 5 zeros 2
+(1, 0) ones 5 zeros 2
+(1, 1) ones 6 zeros 2
+ALL ROWS 22 x 14 closed {'states': 13, 'levels': [4, 6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'roots': 4, 'sec': 0.4378471374511719}
+drop ones of class (0, 0) 16 x 14 NOT closed {'msg': 'CAP: level 11 has more than 300 states', 'sec': 0.18567538261413574}
+drop ones of class (1, 1) 16 x 14 closed {'states': 13, 'levels': [4, 6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'roots': 4, 'sec': 0.44150686264038086}
+remove (13, 7) of 22 possible
+remove (13, 13) of 21 possible
+remove (13, 21) of 20 possible
+remove (13, 37) of 19 possible
+remove (13, 133) of 18 possible
+remove (13, 265) of 17 possible
+greedy ones [3, 6, 12, 17, 24, 33, 66, 132, 160, 264, 288, 292, 320, 321, 324, 325] zeros [42, 50, 69, 104, 112, 116, 138, 200, 201, 208, 261, 276, 385, 402]
+16 x 14 closed {'states': 13, 'levels': [4, 6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'roots': 4, 'sec': 0.4219779968261719}
+done

@@ -1,0 +1,20 @@
+/home/pnp/pnp-toolkit/gen/build/L_meta_3420.v1.lean:523:5: warning: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/pnp/pnp-toolkit/gen/build/L_meta_3420.v1.lean:523:18: warning: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/pnp/pnp-toolkit/gen/build/L_meta_3420.v1.lean:1144:21: warning: This simp argument is unused:
+  or_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+memprof: peak anon 2.90 GB at t=190.280s, peak file-backed 6.70 GB, samples 340

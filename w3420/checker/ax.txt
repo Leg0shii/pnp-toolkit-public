@@ -1,0 +1,2 @@
+open PEqualNP.Outside.L_meta_3420 in
+#print axioms PEqualNP.Outside.L_meta_3420

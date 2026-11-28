@@ -1,0 +1,8 @@
+# Steps owned by another thread of ours: workers never claim these, nor pre-prove reductions of them.
+# 2026-11-25 10:43 UTC reductions thread: Petersen Monotone2 (own head-gate split + pre-proofs)
+L-meta-5685
+L-meta-5687
+L-meta-9079
+L-meta-9081
+L-meta-9119
+L-meta-9121

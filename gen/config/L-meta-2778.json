@@ -1,0 +1,28 @@
+{
+  "step": "L-meta-2778",
+  "title": "Petersen graph minus a vertex, first gate OR(x_0, x_4): no duplicate-free trace of <= 14 steps reaches the target",
+  "rows": 24,
+  "inputs": [
+    4358697,
+    8397251,
+    662022,
+    304212,
+    8980632,
+    1068256,
+    2199296,
+    12709888,
+    16646144
+  ],
+  "first_gate": 13339321,
+  "ops": [
+    "and",
+    "or"
+  ],
+  "ones_const": true,
+  "gate_bound": 14,
+  "target": 3428671,
+  "symmetry": "auto",
+  "statement": {
+    "shape": "forall_notin"
+  }
+}

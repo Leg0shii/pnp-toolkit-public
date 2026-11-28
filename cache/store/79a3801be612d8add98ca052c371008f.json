@@ -1,0 +1,1 @@
+{"kind": "step", "src": "predicted L_meta_999999.lean | gen6p capped re-solve w5", "ci_s": 797, "ci_note": "gen6 >= 360 KB, gen6p no plan (trivial slice); never fire (Lead d51)", "size": 249354, "gen": "gen6p-cap+patch6"}

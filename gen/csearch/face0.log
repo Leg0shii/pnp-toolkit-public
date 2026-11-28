@@ -1,0 +1,23 @@
+level 18 states 1 -> level 17 states 90  (rule calls 90, nodes 2249) 0s
+level 17 states 90 -> level 16 states 4518  (rule calls 6333, nodes 133294535) 7s
+level 16 states 4518 -> level 15 states 46930  (rule calls 341298, nodes 1203803122) 77s
+level 15 states 46930 -> level 14 states 127096  (rule calls 5410130, nodes 3156149210) 216s
+level 14 states 127096 -> level 13 states 137178  (rule calls 17498685, nodes 4314195659) 353s
+level 13 states 137178 -> level 12 states 88429  (rule calls 16777182, nodes 4700614327) 421s
+level 12 states 88429 -> level 11 states 40277  (rule calls 8469527, nodes 4795267765) 445s
+level 11 states 40277 -> level 10 states 15047  (rule calls 2855213, nodes 4812183873) 453s
+level 10 states 15047 -> level 9 states 4330  (rule calls 737942, nodes 4814737406) 454s
+level 9 states 4330 -> level 8 states 1005  (rule calls 135019, nodes 4815046910) 455s
+level 8 states 1005 -> level 7 states 140  (rule calls 19085, nodes 4815080704) 455s
+level 7 states 140 -> level 6 states 4  (rule calls 1527, nodes 4815082881) 455s
+level 6 states 4 -> level 5 states 0  (rule calls 28, nodes 4815082911) 455s
+level 5 states 0 -> level 4 states 0  (rule calls 0, nodes 4815082911) 455s
+level 4 states 0 -> level 3 states 0  (rule calls 0, nodes 4815082911) 455s
+level 3 states 0 -> level 2 states 0  (rule calls 0, nodes 4815082911) 455s
+level 2 states 0 -> level 1 states 0  (rule calls 0, nodes 4815082911) 455s
+level 1 states 0 -> level 0 states 0  (rule calls 0, nodes 4815082911) 455s
+CLOSED: states per level (k=18..1): 1 90 4518 46930 127096 137178 88429 40277 15047 4330 1005 140 4 0 0 0 0 0  total 465045
+
+real	7m35.721s
+user	14m37.922s
+sys	0m8.047s

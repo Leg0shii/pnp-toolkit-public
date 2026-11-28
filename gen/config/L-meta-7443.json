@@ -1,0 +1,29 @@
+{
+ "step": "L-meta-7443",
+ "title": "Petersen graph minus a vertex, first word 7684279, three adjustable OR words: no 11-step trace reaches 4095",
+ "rows": 24,
+ "inputs": [
+  5521457,
+  8532035,
+  3227782,
+  430348,
+  11083800,
+  113184,
+  902208,
+  13501056,
+  15731968
+ ],
+ "first_gate": 7684279,
+ "ops": [
+  "and",
+  "or"
+ ],
+ "ones_const": true,
+ "gate_bound": 14,
+ "target": 4095,
+ "symmetry": "auto",
+ "statement": {
+  "shape": "adjor",
+  "len": 11
+ }
+}

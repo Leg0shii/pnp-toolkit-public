@@ -1,0 +1,60 @@
+{
+  "step": "L-meta-4883",
+  "title": "Petersen graph minus a vertex, first gate OR(x_0, x_2), second gate one of 24 words: 14 further steps are needed",
+  "rows": 24,
+  "inputs": [
+    202052,
+    276515,
+    549652,
+    1097833,
+    101010,
+    10616859,
+    4456668,
+    2624736,
+    13635328
+  ],
+  "first_gate": {
+    "op": "or",
+    "args": [
+      0,
+      2
+    ]
+  },
+  "ops": [
+    "and",
+    "or"
+  ],
+  "ones_const": false,
+  "gate_bound": 14,
+  "target": 16773120,
+  "symmetry": "auto",
+  "statement": {
+    "shape": "second_gate_fin",
+    "second_gates": [
+      375475,
+      474471,
+      650134,
+      786390,
+      1015671,
+      1166075,
+      1299821,
+      1374315,
+      1631101,
+      1832829,
+      2723570,
+      3722473,
+      4471039,
+      4557534,
+      4658652,
+      5208028,
+      5554429,
+      11714683,
+      13684585,
+      13733778,
+      13836100,
+      13897692,
+      13909795,
+      14384980
+    ]
+  }
+}

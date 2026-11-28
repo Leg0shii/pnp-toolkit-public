@@ -1,0 +1,70 @@
+{
+ "step": "L-meta-4663",
+ "title": "Petersen graph minus a vertex, first gates NOT x_0 and NOT x_2 given as inputs: no monotone circuit with 13 gates computes the edge function (16 x 14 rows chosen among the 512 assignments)",
+ "rows": 30,
+ "inputs": [
+  352624681,
+  541261891,
+  203737222,
+  29950484,
+  707919896,
+  3869984,
+  62713920,
+  868221312,
+  1006697984
+ ],
+ "extra": [
+  721117142,
+  870004601
+ ],
+ "ops": [
+  "and",
+  "or"
+ ],
+ "ones_const": true,
+ "gate_bound": 13,
+ "target": 65535,
+ "symmetry": "auto",
+ "statement": {
+  "shape": "fn_mono",
+  "nin": 9,
+  "one_rows": [
+   3,
+   6,
+   12,
+   17,
+   24,
+   33,
+   66,
+   132,
+   160,
+   264,
+   288,
+   292,
+   320,
+   321,
+   324,
+   325
+  ],
+  "zero_rows": [
+   42,
+   50,
+   69,
+   104,
+   112,
+   116,
+   138,
+   200,
+   201,
+   208,
+   261,
+   276,
+   385,
+   402
+  ],
+  "inp_defs": "def inpF (x : Fin 9 \u2192 Bool) : List Bool :=\n  List.ofFn x ++ [!x 0, !x 2]\n\ndef inpOf (a : \u2115) : List Bool := inpF fun (i : Fin 9) => a.testBit \u2191i",
+  "subst": {
+   "INPX6": "List.ofFn x6 ++ [!x6 0, !x6 2]"
+  }
+ }
+}

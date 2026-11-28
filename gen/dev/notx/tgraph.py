@@ -1,0 +1,39 @@
+# monotone search for a graph's edge function, optional first gate OR(a,b), with a per-level cap and level log
+#   python3 tgraph.py <nv> <k> <edges a-b,...> [or:a-b] [cap]
+import sys, time
+sys.path.insert(0, '/home/pnp/pnp-toolkit/gen')
+from pnpgen import rule as cm, inst, search
+nv = int(sys.argv[1]); k = int(sys.argv[2])
+edges = [tuple(map(int, e.split('-'))) for e in sys.argv[3].split(',')]
+fg = None; cap = None
+for a in sys.argv[4:]:
+    if a.startswith('or:'): fg = tuple(map(int, a[3:].split('-')))
+    else: cap = int(a)
+adj = {v: set() for v in range(nv)}
+for a, b in edges: adj[a].add(b); adj[b].add(a)
+mis = []
+for m in range(1 << nv):
+    S = [v for v in range(nv) if (m >> v) & 1]
+    if any(b in adj[a] for a in S for b in S): continue
+    if all((m >> v) & 1 or any(u in adj[v] for u in S) for v in range(nv)): mis.append(m)
+E = [(1 << a) | (1 << b) for a, b in edges]
+print('edges', len(E), 'maximal independent sets', len(mis), flush=True)
+rows = E + mis
+A, B = len(E), len(mis)
+cm.set_grid(A, B)
+I = inst.Inst(); I.n = k
+base = [sum(((r >> i) & 1) << j for j, r in enumerate(rows)) for i in range(nv)]
+if fg: base.append(base[fg[0]] | base[fg[1]])
+I.base10 = sorted(base)
+I.ONES = (1 << (A + B)) - 1; I.base12 = [0, I.ONES] + I.base10; I.TARGET = (1 << A) - 1
+G = inst.auto_sym(I.base10, A + B, A)
+print('group order', len(G), flush=True)
+I.dsw = [inst.dsw_layers(p, A + B) for p in sorted(G) if p != tuple(range(A + B))] or [[(0, 1)]]
+S = search.Search(I, log=sys.stdout)
+S.cap = cap
+t = time.time()
+try:
+    L = S.table()
+    print('CLOSED', sum(len(v) for v in L.values()), 'states', [len(L[j]) for j in range(k, 0, -1)], '%.0fs' % (time.time() - t))
+except SystemExit as e:
+    print('RESULT', str(e)[:120], '%.0fs' % (time.time() - t))

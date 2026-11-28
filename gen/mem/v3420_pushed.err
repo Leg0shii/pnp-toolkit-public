@@ -1,0 +1,27 @@
+warning: batteries: repository has local changes:
+  /home/pnp/pnp-desk/checkrun/tree/lean/.lake/packages/batteries
+lcap: anonymous RSS 8489256 kB > 8388608 kB, killing process group 26925
+Command exited with non-zero status 137
+	Command being timed: "/home/pnp/pnp-toolkit/lcap.sh 8 taskset -c 0,1 env HOME=/home/pnp LANG=C.UTF-8 PATH=/home/pnp/.elan/toolchains/leanprover--lean4---v4.36.0/bin:/usr/bin:/bin timeout 900 lake env .lake/build/bin/checklemma PEqualNP.Outside.L_meta_3420 /home/pnp/pnp-desk/checkrun/stmt_L-meta-3420.txt check"
+	User time (seconds): 0.10
+	System time (seconds): 0.03
+	Percent of CPU this job got: 1%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.52
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4108
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 23428
+	Voluntary context switches: 266
+	Involuntary context switches: 2
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 137

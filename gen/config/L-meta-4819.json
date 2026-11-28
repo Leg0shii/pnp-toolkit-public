@@ -1,0 +1,30 @@
+{
+  "step": "L-meta-4819",
+  "title": "Petersen graph minus a vertex, first gate NOT x_0 (29 rows, 16 x 13 grid): no AND/OR program of 14 steps over the inputs and NOT x_0 ends in the target",
+  "rows": 29,
+  "inputs": [
+    206849113,
+    268469123,
+    9466894,
+    6719660,
+    277352752,
+    16849344,
+    101588480,
+    403693568,
+    535822336
+  ],
+  "extra": [
+    330021798
+  ],
+  "ops": [
+    "and",
+    "or"
+  ],
+  "ones_const": true,
+  "gate_bound": 14,
+  "target": 123822719,
+  "symmetry": "auto",
+  "statement": {
+    "shape": "triples_last"
+  }
+}

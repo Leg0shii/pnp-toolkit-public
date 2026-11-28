@@ -1,0 +1,3 @@
+face G11-0 s+1=19 J=1 uses=2 input tiles=18 UNSAT 13.7s
+face G11-0 s+1=19 J=2 uses=4 input tiles=17 UNSAT 213.2s
+face G11-0 s+1=19 J=1 uses=3 input tiles=17 UNSAT 6.0s

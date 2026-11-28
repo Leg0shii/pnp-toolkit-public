@@ -1,0 +1,28 @@
+{
+ "updated_at": "2026-11-24T23:23:18.575Z",
+ "note": "snapshot row of L-meta-4996 (merged since) for testing the ready workflow",
+ "gaps": [
+  {
+   "id": "L-meta-4996",
+   "title": "A step toward: A step toward: A step toward: Petersen graph minus a vertex: no AND, OR (fan-in two), NOT circuit with at most 15 gates and first gate OR(x_0, x_3) computes its edge function",
+   "statement": "have x1 : PEqualNP.CircuitLowerBounds.Circuit → Prop := fun (x1 : PEqualNP.CircuitLowerBounds.Circuit) => (∃ x2 ∈ [(3 : ℕ), (12 : ℕ), (24 : ℕ), (17 : ℕ), (33 : ℕ), (264 : ℕ)], x1.eval ((List.ofFn fun (x3 : Fin (9 : ℕ)) => x2.testBit ↑x3) ++ [Bool.false]) = Bool.false) ∧ ∃ x2 ∈ [(50 : ℕ), (116 : ℕ), (208 : ℕ), (276 : ℕ), (402 : ℕ)], x1.eval ((List.ofFn fun (x3 : Fin (9 : ℕ)) => x2.testBit ↑x3) ++ [Bool.true]) = Bool.true; have x2 : PEqualNP.CircuitLowerBounds.Circuit → ℕ → Bool := fun (x2 : PEqualNP.CircuitLowerBounds.Circuit) (x3 : ℕ) => x2.eval ((List.ofFn fun (x4 : Fin (9 : ℕ)) => x3.testBit ↑x4) ++ [x3.testBit (0 : ℕ) || x3.testBit (3 : ℕ)]); ∀ (x3 : PEqualNP.CircuitLowerBounds.Circuit), x3.gates.length = (14 : ℕ) → PEqualNP.MetaComplexity.Monotone2 x3 → x3.output = (23 : ℕ) → x1 x3 → (∃ (x8 : PEqualNP.CircuitLowerBounds.Gate) (x9 : List PEqualNP.CircuitLowerBounds.Gate), x3.gates = x8 :: x9 ∧ x8.op = PEqualNP.CircuitLowerBounds.GateOp.and) → (∀ x9 ∈ [(3 : ℕ), (6 : ℕ), (12 : ℕ), (24 : ℕ), (17 : ℕ), (33 : ℕ), (66 : ℕ), (132 : ℕ), (264 : ℕ), (160 : ℕ), (320 : ℕ), (288 : ℕ)], x2 x3 x9 = Bool.true) → ¬∀ x10 ∈ [(42 : ℕ), (50 : ℕ), (69 : ℕ), (104 : ℕ), (116 : ℕ), (138 : ℕ), (201 : ℕ), (208 : ℕ), (261 : ℕ), (276 : ℕ), (385 : ℕ), (402 : ℕ)], x2 x3 x10 = Bool.false",
+   "file": "lean/PEqualNP/Outside/L_meta_4996.lean",
+   "module": "PEqualNP.Outside.L_meta_4996",
+   "imports": [
+    "PEqualNP.Defs"
+   ],
+   "unlocks": "With its 3 sibling(s) it proves a posted step.",
+   "context": "A hypothesis of a checked reduction, as Lean printed it.",
+   "dead": [],
+   "weight": 90,
+   "parallel": 3,
+   "lane": "main",
+   "reductions": true,
+   "sketch": "Step 1 of 4 of a checked cut of L-meta-3229. Its sibling steps: L-meta-4998, L-meta-5000, L-meta-5002. Together they give the parent; the parent's own sketch: Step 2 of 2 of a checked cut of L-meta-2766. Its sibling steps: L-meta-3227. Together they give the parent; the parent's own sketch: Step 2 of 4 of a checked cut of L-meta-1675. Its sibling steps: L-meta-2764, L-meta-2768, L-meta-2770. Together they give the parent; the parent's own sketch: a proof by cases is possible: one sibling case of this family (another first gate) was proved outright by exhaustive case analysis inside the checker",
+   "pr_open": 1,
+   "pr_numbers": [
+    10672
+   ]
+  }
+ ]
+}

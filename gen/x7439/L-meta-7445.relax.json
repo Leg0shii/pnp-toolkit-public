@@ -1,0 +1,1 @@
+{"step":"L-meta-7445-relax","title":"relaxation","rows":24,"inputs":[5521457,8532035,3227782,430348,11083800,113184,902208,13501056,15731968],"first_gate":5689661,"ops":["and","or"],"ones_const":true,"gate_bound":14,"target":4095,"symmetry":"auto","statement":{"shape":"exlist"}}

@@ -1,0 +1,62 @@
+{
+  "step": "L-meta-4998",
+  "title": "Petersen graph minus a vertex, first gate OR(x_0, x_3): no monotone circuit with 14 further gates separates the edge rows from the independent-set rows (case split on the next gate)",
+  "rows": 24,
+  "inputs": [
+    5521457,
+    8532035,
+    3227782,
+    430348,
+    11083800,
+    113184,
+    902208,
+    13501056,
+    15731968
+  ],
+  "first_gate": {
+    "op": "or",
+    "args": [
+      0,
+      3
+    ]
+  },
+  "ops": [
+    "and",
+    "or"
+  ],
+  "ones_const": true,
+  "gate_bound": 14,
+  "target": 4095,
+  "symmetry": "auto",
+  "statement": {
+    "shape": "circuit_mono",
+    "one_rows": [
+      3,
+      6,
+      12,
+      24,
+      17,
+      33,
+      66,
+      132,
+      264,
+      160,
+      320,
+      288
+    ],
+    "zero_rows": [
+      42,
+      50,
+      69,
+      104,
+      116,
+      138,
+      201,
+      208,
+      261,
+      276,
+      385,
+      402
+    ]
+  }
+}

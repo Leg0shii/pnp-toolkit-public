@@ -1,0 +1,31 @@
+checker stage: started t=0s
+checker stage: build lock taken t=0s
+checker stage: building the verifier t=0s
+checker stage: building the file and the definitions root t=1s
+checker stage: verifier reading the built file t=396s
+CHECKER FAULT: the source of PEqualNP.Outside.L_meta_4883, which the proof rests on, is not in the judged tree (/home/pnp/pnp-desk/checkrun/tree/lean/PEqualNP/Outside/L_meta_4883.lean). Run it again on the finished files.
+Command exited with non-zero status 3
+	Command being timed: "/home/pnp/pnp-toolkit/lcap.sh 7.5 taskset -c 0,1 env HOME=/home/pnp LANG=C.UTF-8 PATH=/home/pnp/.elan/toolchains/leanprover--lean4---v4.36.0/bin:/home/pnp/pnp-desk/checkrun/node/bin:/usr/bin:/bin timeout 2700 /home/pnp/pnp-desk/checkrun/node/bin/node tools/check-lean.mjs lean/PEqualNP/Outside/L_meta_4883.lean /home/pnp/pnp-toolkit/gen/data/stmt_L-meta-4883.txt check"
+	User time (seconds): 750.57
+	System time (seconds): 40.25
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 12:59.87
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 12748288
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 83928
+	Minor (reclaiming a frame) page faults: 16023997
+	Voluntary context switches: 3412718
+	Involuntary context switches: 11441
+	Swaps: 0
+	File system inputs: 12218232
+	File system outputs: 51624
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 3
+memprof: peak anon 6.42 GB at t=534.673s, peak file-backed 6.82 GB, samples 1349

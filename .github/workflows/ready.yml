@@ -1,0 +1,352 @@
+# READY: check one proof file on a GitHub runner exactly like testrun.sh does on the PC, and on a pass
+# submit it to open-goat/pequalnp-proofs (fork Leg0shii/pequalnp-proofs, one file, one PR).
+#
+#   push to ready/<step-id>      the branch adds exactly one proof file cand/<anything>/L_<..>.lean (or a reduction
+#                                R_<..>_<k>.lean) for that step, plus optional notes. Checks, race check, then PR
+#                                (only with the PNP_PAT secret; without it the run stops after the checks).
+#   workflow_dispatch            checks + race check on any file of this repo, never a PR (testing).
+#
+# Checks: checkcore.sh (shared with testrun.sh): CI's own guard (gap, imports/format, closure), the extra
+# CONTRIBUTING rules, then the official checker tools/check-lean.mjs pinned to cores 0,1, limit 2700 s.
+# Every run writes a job summary and appends one line to cand/RESULTS.md on main.
+name: ready
+
+on:
+  push:
+    branches: ['ready/**']
+  workflow_dispatch:
+    inputs:
+      file:
+        description: Path of the proof file in this repo (e.g. gen/out/L_meta_4996.lean)
+        required: true
+        type: string
+      step:
+        description: Step id (e.g. L-meta-4996)
+        required: true
+        type: string
+      gaps_file:
+        description: Optional path in this repo of a gaps.json snapshot to use for the guards instead of the live list (to test a step that is no longer posted, e.g. ci/test/gaps-L-meta-4996.json)
+        required: false
+        type: string
+
+concurrency:
+  group: ready-${{ github.ref }}-${{ inputs.step }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      recorded: ${{ steps.summary.outputs.recorded }}
+    env:
+      W: ${{ github.workspace }}
+      IN_FILE: ${{ inputs.file }}
+      IN_STEP: ${{ inputs.step }}
+      IN_GAPS: ${{ inputs.gaps_file }}
+    steps:
+      - name: Check out pnp-toolkit
+        uses: actions/checkout@v4
+        with:
+          path: toolkit
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Resolve step, file and kind
+        run: |
+          set -euo pipefail
+          echo "T_START=$(date +%s)" >> "$GITHUB_ENV"
+          mkdir -p "$W/out"
+          cd "$W/toolkit"
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            MODE=submit
+            ID=${GITHUB_REF_NAME#ready/}
+            mapfile -t files < <(git diff --name-only --diff-filter=AMR origin/main...HEAD | grep -E '^cand/.+\.lean$' || true)
+            [ "${#files[@]}" -eq 1 ] || { echo "REFUSED: the branch must add exactly one .lean file under cand/, found ${#files[@]}: ${files[*]:-}" | tee "$W/out/refused"; exit 1; }
+            FILE=${files[0]}
+          else
+            MODE=dispatch
+            ID=$IN_STEP; FILE=$IN_FILE
+            if [ -n "$IN_GAPS" ]; then
+              printf '%s' "$IN_GAPS" | grep -Eqx '[A-Za-z0-9_./-]+' && [ -f "$IN_GAPS" ] || { echo "REFUSED: gaps_file $IN_GAPS not found" | tee "$W/out/refused"; exit 1; }
+              echo "GAPS_FILE=$W/toolkit/$IN_GAPS" >> "$GITHUB_ENV"
+            fi
+          fi
+          printf '%s' "$ID" | grep -Eqx 'L-[a-z0-9]+(-[a-z0-9]+)*' && [ "${#ID}" -le 64 ] || { echo "REFUSED: step id must look like L-meta-5113, got '$ID'" | tee "$W/out/refused"; exit 1; }
+          printf '%s' "$FILE" | grep -Eqx '[A-Za-z0-9_./-]+' && [ -f "$FILE" ] || { echo "REFUSED: file '$FILE' not found" | tee "$W/out/refused"; exit 1; }
+          MOD=$(echo "$ID" | tr - _); B=$(basename "$FILE")
+          if [ "$B" = "$MOD.lean" ]; then KIND=check
+          elif printf '%s' "$B" | grep -Eqx "R_${MOD#L_}_[1-9][0-9]{0,2}\.lean"; then
+            KIND=reduce; echo "REL_OVERRIDE=lean/PEqualNP/Outside/$B" >> "$GITHUB_ENV"; echo "GUARD_KIND=reduce" >> "$GITHUB_ENV"
+          elif [ "$MODE" = dispatch ]; then KIND=check   # testing: any file name, judged as the step's L_ file
+          else echo "REFUSED: $B is neither $MOD.lean nor R_${MOD#L_}_<k>.lean" | tee "$W/out/refused"; exit 1; fi
+          { echo "MODE=$MODE"; echo "ID=$ID"; echo "FILE=$W/toolkit/$FILE"; echo "FILE_REL=$FILE"; echo "KIND=$KIND"; } >> "$GITHUB_ENV"
+          echo "mode $MODE, step $ID, file $FILE ($(wc -c < "$FILE") bytes, sha256 $(sha256sum "$FILE" | cut -c1-16)…), kind $KIND"
+
+      - name: Fetch open-goat/pequalnp-proofs main (the checker tree)
+        run: |
+          set -euo pipefail
+          git clone -q --single-branch --branch main https://github.com/open-goat/pequalnp-proofs.git "$W/tree"
+          echo "TREE_SHA=$(git -C "$W/tree" rev-parse HEAD)" >> "$GITHUB_ENV"
+          git -C "$W/tree" log -1 --format='tree at %h %s'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Guards first (checkcore.sh --quick; skips the Lean setup when a guard refuses)
+        run: |
+          set +e
+          NODE=$(command -v node) "$W/toolkit/checkcore.sh" "$FILE" "$ID" "$W/tree" "$W/out/quick" --quick 2>&1 | tee "$W/out/checks.txt"
+          if [ "${PIPESTATUS[0]}" = 0 ]; then echo "GUARDS_OK=1" >> "$GITHUB_ENV"; else echo "CHECK_CODE=1" >> "$GITHUB_ENV"; cp "$W/out/quick/result" "$W/out/guard-result"; fi
+          git -C "$W/tree" clean -q -f -- lean/PEqualNP/Outside/   # the full run copies the file in again
+          exit 0
+
+      - name: Free disk space
+        if: env.GUARDS_OK == '1'
+        run: |
+          sudo rm -rf /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL /usr/share/dotnet
+          df -h / /mnt 2>/dev/null || true
+
+      - name: Install elan and the pinned Lean toolchain (CI's own pinned installer)
+        if: env.GUARDS_OK == '1'
+        run: |
+          set -euo pipefail
+          A="$W/tree/.github/workflows/authoritative.yml"
+          V=$(grep -m1 -E '^\s*ELAN_VERSION:' "$A" | awk '{print $2}'); S=$(grep -m1 -E '^\s*ELAN_SHA256:' "$A" | awk '{print $2}')
+          # ELAN_HOME stays ~/.elan: the tree's tools/bin/lake shim calls $HOME/.elan/bin/lake.
+          sh "$W/tree/.github/scripts/install-elan.sh" "$V" "$S" "$HOME/.elan" "$(cat "$W/tree/lean/lean-toolchain")"
+          cd "$W/tree/lean"
+          TC=$(dirname "$("$HOME/.elan/bin/elan" which lake)")
+          [ -x "$TC/lake" ] && [ -x "$TC/lean" ]
+          echo "TC=$TC" >> "$GITHUB_ENV"; echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$TC/lean" --version
+
+      - name: Restore Mathlib packages
+        if: env.GUARDS_OK == '1'
+        id: pkgcache
+        uses: actions/cache/restore@v4
+        with:
+          path: tree/lean/.lake/packages
+          key: lake-packages-${{ runner.os }}-${{ hashFiles('tree/lean/lake-manifest.json') }}
+
+      - name: lake exe cache get (prebuilt Mathlib)
+        if: env.GUARDS_OK == '1'
+        run: |
+          set -euo pipefail
+          cd "$W/tree/lean"
+          t0=$(date +%s)
+          for i in 1 2 3; do "$TC/lake" exe cache get && break; echo "cache get failed, retry $i"; sleep 20; done
+          test -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean
+          git -C "$W/tree" diff --quiet HEAD -- lean/lakefile.toml lean/lake-manifest.json lean/lean-toolchain
+          echo "cache get: $(( $(date +%s) - t0 )) s"; du -sh .lake/packages
+
+      - name: Save Mathlib packages
+        if: env.GUARDS_OK == '1' && steps.pkgcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: tree/lean/.lake/packages
+          key: lake-packages-${{ runner.os }}-${{ hashFiles('tree/lean/lake-manifest.json') }}
+
+      - name: Build the verifier and the definitions (what the local tree has prebuilt)
+        if: env.GUARDS_OK == '1'
+        run: |
+          set -euo pipefail
+          cd "$W/tree/lean"
+          t0=$(date +%s)
+          PATH="$TC:$PATH" LAKE_ARTIFACT_CACHE=false ../tools/bin/lake build checklemma +PEqualNP.Defs 2>&1 | tail -5
+          echo "PREBUILD_S=$(( $(date +%s) - t0 ))" >> "$GITHUB_ENV"
+
+      - name: Swap space (like the official CI)
+        if: env.GUARDS_OK == '1'
+        run: |
+          d=$(df -m --output=avail,target / /mnt 2>/dev/null | awk 'NR>1' | sort -rn | awk 'NR==1{print $2}')
+          mb=$(( $(df -m --output=avail "$d" | awk 'NR==2{print $1}') - 6144 ))
+          [ "$mb" -le 12288 ] || mb=12288
+          if [ "$mb" -ge 1024 ]; then f="${d%/}/pnp-swap"; sudo fallocate -l "${mb}M" "$f" && sudo chmod 600 "$f" && sudo mkswap -q "$f" && sudo swapon "$f"; fi
+          free -m; nproc
+
+      - name: Checks (checkcore.sh, shared with testrun.sh)
+        if: env.GUARDS_OK == '1'
+        id: checks
+        run: |
+          set +e
+          LOG="$W/out/log"; M="$W/out/mem"; mkdir -p "$M"
+          # THE MEMORY CAP (as the official CI): the checker and its builds run in one systemd scope with
+          # MemoryMax = max(min(MemTotal - 1.5 GB, 6.5 GB), MemTotal - 3 GB), 6.5 GB on this 8 GB runner. Above it
+          # the scope swaps on its own pages instead of starving the runner (an uncapped run lost the runner).
+          mem=$(awk '/^MemTotal:/{print $2}' /proc/meminfo)
+          old=$(( mem - 1572864 )); [ "$old" -le 6815744 ] || old=6815744
+          cap=$(( mem - 3145728 )); [ "$cap" -ge "$old" ] || cap=$old
+          unit="pnp-check-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"; cg="/sys/fs/cgroup/system.slice/$unit.scope"
+          echo "memory $((mem/1024)) MB, checker cap $((cap/1024)) MB (scope $unit)"
+          tc=""; command -v taskset >/dev/null && tc="taskset -c 0,1"
+          export CHECK_WRAP="sudo systemd-run --quiet --scope --collect --unit=$unit -p MemoryMax=${cap}K --uid=$(id -u) --gid=$(id -g) $tc"
+          # THE WATCH, every 5 s: machine peak (RAM used, swap used), the scope's memory.peak; one line a minute to
+          # this log (it streams live, so a lost runner still shows its last numbers); ends the scope when the
+          # MACHINE runs short (available < 5 % twice in a row) or 120 s after the checker's own time limit.
+          t0=$(date +%s)
+          ( pr=0; ps=0; low=0; n=0; limit=$(( ${CHECK_TIMEOUT:-2700} + 300 ))
+            while [ ! -e "$M/done" ]; do
+              read -r tot av st sf < <(awk '/^MemTotal/{t=$2}/^MemAvailable/{a=$2}/^SwapTotal/{st=$2}/^SwapFree/{sf=$2}END{print t, a, st, sf}' /proc/meminfo)
+              r=$((tot-av)); s=$((st-sf)); [ "$r" -gt "$pr" ] && pr=$r; [ "$s" -gt "$ps" ] && ps=$s
+              echo "$pr $ps" > "$M/peak"
+              v=$(cat "$cg/memory.peak" 2>/dev/null); case "$v" in ''|*[!0-9]*) ;; *) echo "$v" > "$M/scope" ;; esac
+              n=$((n+1)); [ $((n % 12)) -eq 0 ] && echo "watch t=$(( $(date +%s) - t0 ))s: available $((av/1024)) MB, swap used $((s/1024)) MB, checker scope now $(( $(cat "$cg/memory.current" 2>/dev/null || echo 0) / 1048576 )) MB, peak $(( ${v:-0} / 1048576 )) MB"
+              if [ $((av * 20)) -lt "$tot" ]; then low=$((low+1)); else low=0; fi
+              if [ "$low" -ge 2 ]; then echo "machine short of memory (available $((av/1024)) MB): ending the checker" | tee "$M/killed"; sudo systemctl kill --signal=KILL "$unit.scope"; low=0; fi
+              if [ $(( $(date +%s) - t0 )) -gt "$limit" ]; then echo "time limit ${limit} s passed: ending the checker" | tee "$M/timeout"; sudo systemctl kill --signal=KILL "$unit.scope"; sleep 30; fi
+              sleep 5
+            done ) &
+          watch=$!
+          NODE=$(command -v node) TC="$TC" "$W/toolkit/checkcore.sh" "$FILE" "$ID" "$W/tree" "$LOG" 2>&1 | tee "$W/out/checks.txt"
+          code=${PIPESTATUS[0]}
+          touch "$M/done"; wait $watch 2>/dev/null
+          echo "CHECK_S=$(( $(date +%s) - t0 ))" >> "$GITHUB_ENV"
+          echo "CHECK_CODE=$code" >> "$GITHUB_ENV"
+          echo "CAP_MB=$((cap/1024))" >> "$GITHUB_ENV"
+          # killed for memory? (our watch, the kernel's OOM killer, or the cap's OOM in the scope)
+          if [ -e "$M/killed" ] || sudo dmesg 2>/dev/null | grep -qiE 'out of memory|oom-kill|killed process'; then
+            echo "OOM=yes" >> "$GITHUB_ENV"; cat "$M/killed" 2>/dev/null; sudo dmesg | grep -iE 'out of memory|oom-kill|killed process' | tail -5
+          fi
+          [ -e "$M/timeout" ] && echo "TIMEOUT=yes" >> "$GITHUB_ENV"
+          exit 0
+
+      - name: Race check (survey.py check, and the step still posted)
+        if: env.ID != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          cd "$W/toolkit"
+          python3 -I survey/survey.py check "$ID" > "$W/out/race.json" || { echo "RACE=error (survey.py failed)" >> "$GITHUB_ENV"; exit 0; }
+          cat "$W/out/race.json"
+          blk=$(python3 -I -c "import json,sys; print(' '.join('#%d(%s)' % (p['number'], p['state']) for p in json.load(open(sys.argv[1]))['blocking_direct_prs']))" "$W/out/race.json")
+          posted=$(curl -sf https://data.pequalnp.com/data/desk/gaps.json | python3 -I -c "import json,sys; print('yes' if any(x.get('id')==sys.argv[1] for x in json.load(sys.stdin)['gaps']) else 'no')" "$ID" || echo unknown)
+          r=""
+          [ -z "$blk" ] || r="direct PR $blk"
+          [ "$posted" = yes ] || r="${r:+$r; }step not posted (live gaps.json: $posted)"
+          if [ -z "$r" ]; then r=clear; else r="blocked: $r"; fi
+          echo "RACE=$r" >> "$GITHUB_ENV"; echo "race: $r"
+
+      - name: Submit to open-goat (fork branch + PR)
+        if: env.MODE == 'submit' && env.CHECK_CODE == '0' && env.RACE == 'clear'
+        env:
+          PNP_PAT: ${{ secrets.PNP_PAT }}
+        run: |
+          set -euo pipefail
+          if [ -z "${PNP_PAT:-}" ]; then echo "SUBMIT=skipped (no PNP_PAT secret)" >> "$GITHUB_ENV"; echo "no PNP_PAT secret: stopping after the checks"; exit 0; fi
+          SZ=$(wc -c < "$FILE"); [ "$SZ" -le 524288 ] || { echo "SUBMIT=refused (size $SZ)" >> "$GITHUB_ENV"; exit 1; }
+          REL=${REL_OVERRIDE:-lean/PEqualNP/Outside/$(echo "$ID" | tr - _).lean}
+          # a clean clone of current open-goat main (the checker tree has build outputs and the copied file)
+          git clone -q --single-branch --branch main https://github.com/open-goat/pequalnp-proofs.git "$W/submit"
+          cd "$W/submit"
+          [ ! -e "$REL" ] || { echo "SUBMIT=refused ($REL already on main)" >> "$GITHUB_ENV"; exit 1; }
+          git checkout -q -b "$ID"
+          cp "$FILE" "$REL" && git add "$REL"
+          [ "$(git diff --cached --name-only)" = "$REL" ] || { echo "SUBMIT=refused (unexpected staged files)" >> "$GITHUB_ENV"; exit 1; }
+          git -c user.name=Leg0shii -c user.email=46093332+Leg0shii@users.noreply.github.com commit -qm "$ID
+
+          Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          git push -q -f "https://x-access-token:${PNP_PAT}@github.com/Leg0shii/pequalnp-proofs.git" "HEAD:refs/heads/$ID"
+          U=$(GH_TOKEN="$PNP_PAT" gh pr create --repo open-goat/pequalnp-proofs --base main --head "Leg0shii:$ID" --title "$ID" \
+                --body "Proof of $ID; passed the CI guards and the official checker (tools/check-lean.mjs) before submission.")
+          echo "SUBMIT=$U" >> "$GITHUB_ENV"; echo "PR: $U"
+
+      - name: Summary and cand/RESULTS.md
+        id: summary
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e -u   # missing logs (a run that stopped early) must not end this step
+          LOG="$W/out/log"
+          if [ -f "$W/out/refused" ]; then RES="REFUSED: $(cat "$W/out/refused")"
+          elif [ "${CHECK_CODE:-}" = 0 ]; then RES=PASS
+          elif [ -f "$LOG/result" ]; then RES=$(tail -1 "$LOG/result")
+          elif [ -f "$W/out/guard-result" ]; then RES=$(tail -1 "$W/out/guard-result")
+          else RES="FAIL (job stopped before the checks)"; fi
+          [ "${OOM:-}" = yes ] && RES="$RES; KILLED FOR MEMORY"
+          [ "${TIMEOUT:-}" = yes ] && RES="$RES; TIME LIMIT"
+          ck=$(grep -h -E '^checker stage: ' "$LOG/checker.err" 2>/dev/null | tail -1)
+          el=$(grep -h 'Elapsed (wall clock)' "$LOG/checker.err" 2>/dev/null | sed 's/.*: //')
+          rss=$(grep -h 'Maximum resident set size' "$LOG/checker.err" 2>/dev/null | awk '{printf "%.2f GB", $NF/1048576}')
+          mp=$(cat "$W/out/mem/peak" 2>/dev/null | awk '{printf "RAM %.2f GB + swap %.2f GB", $1/1048576, $2/1048576}')
+          sp=$(cat "$W/out/mem/scope" 2>/dev/null | awk '{printf "%.2f GB", $1/1073741824}')
+          ex=$(grep -h 'Exit status' "$LOG/checker.err" 2>/dev/null | sed 's/.*: //')
+          RUN="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          TOTAL=$(( $(date +%s) - ${T_START:-$(date +%s)} ))
+          PR=${SUBMIT:-none}
+          [ "${MODE:-}" = dispatch ] && PR="none (dispatch: checks only)"
+          {
+            echo "## ${ID:-?} — $RES"
+            echo
+            echo "| | |"; echo "|---|---|"
+            echo "| trigger | ${MODE:-?} ($GITHUB_EVENT_NAME, ref $GITHUB_REF_NAME) |"
+            echo "| file | \`${FILE_REL:-?}\` (kind ${KIND:-?}) |"
+            echo "| checker tree | open-goat main ${TREE_SHA:0:12} |"
+            if [ -n "${GAPS_FILE:-}" ]; then echo "| gaps | snapshot ${GAPS_FILE#$W/toolkit/} |"; else echo "| gaps | live gaps.json |"; fi
+            echo "| prebuild (checklemma + Defs) | ${PREBUILD_S:-?} s |"
+            echo "| checks (guards + checker) | ${CHECK_S:-?} s; checker wall ${el:-?}, exit ${ex:-?} |"
+            echo "| peak memory | checker scope ${sp:-?} (cap ${CAP_MB:-?} MB, excess goes to swap); largest process RSS ${rss:-?}; machine peak ${mp:-?} |"
+            echo "| last checker stage | ${ck:-?} |"
+            echo "| race check | ${RACE:-not run} |"
+            echo "| PR | $PR |"
+            echo "| job total | $TOTAL s |"
+            echo
+            echo '```'; cat "$W/out/checks.txt" 2>/dev/null | tail -40; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"
+          # one line on main's cand/RESULTS.md (default token; retried on a concurrent push)
+          LINE="- $(date -u '+%F %H:%M') UTC ${ID:-?} CI ready-run ${MODE:-?}: **${RES}** · checks ${CHECK_S:-?} s (checker ${el:-?}) · checker peak ${sp:-?} (cap ${CAP_MB:-?} MB), machine ${mp:-?} · race: ${RACE:-not run} · PR: $PR · file ${FILE_REL:-?} · [run]($RUN)"
+          R="$W/results"
+          git clone -q --depth 5 --single-branch --branch main "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY.git" "$R"
+          cd "$R"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            echo "$LINE" >> cand/RESULTS.md
+            git add cand/RESULTS.md
+            git -c user.name=Leg0shii -c user.email=46093332+Leg0shii@users.noreply.github.com commit -qm "cand: ${ID:-?} CI ready-run: ${RES:0:60}" &&
+              git push -q origin HEAD:main && { echo "RESULTS.md updated"; echo "recorded=1" >> "$GITHUB_OUTPUT"; break; }
+            sleep $((i * 5))
+          done
+          case "$RES" in PASS*) ;; *) exit 1 ;; esac
+
+  # When the check job ends without writing its line (the runner was lost, e.g. starved of memory, or the run
+  # was cancelled), say so on cand/RESULTS.md and in the summary.
+  lost:
+    needs: check
+    if: always() && needs.check.outputs.recorded != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IN_STEP: ${{ inputs.step }}
+      IN_FILE: ${{ inputs.file }}
+      RESULT: ${{ needs.check.result }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Record the lost run
+        run: |
+          set +e
+          if [ "$GITHUB_EVENT_NAME" = push ]; then ID=${GITHUB_REF_NAME#ready/}; MODE=submit; else ID=$IN_STEP; MODE=dispatch; fi
+          ID=$(printf '%s' "$ID" | tr -cd 'A-Za-z0-9-' | cut -c1-64)
+          RUN="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          RES="LOST (check job $RESULT without a result: runner lost, most likely starved of memory, or cancelled)"
+          echo "## $ID — $RES" >> "$GITHUB_STEP_SUMMARY"
+          LINE="- $(date -u '+%F %H:%M') UTC $ID CI ready-run $MODE: **$RES** · ref $GITHUB_REF_NAME · [run]($RUN)"
+          git clone -q --depth 5 --single-branch --branch main "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY.git" r && cd r
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            echo "$LINE" >> cand/RESULTS.md && git add cand/RESULTS.md
+            git -c user.name=Leg0shii -c user.email=46093332+Leg0shii@users.noreply.github.com commit -qm "cand: $ID CI ready-run: LOST" &&
+              git push -q origin HEAD:main && { echo "RESULTS.md updated"; break; }
+            sleep $((i * 5))
+          done
+          exit 1

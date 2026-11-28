@@ -1,0 +1,67 @@
+{
+ "step": "L-meta-4284",
+ "title": "Petersen graph minus a vertex, first gate OR(x_0, x_3): no AND/OR/NOT circuit without a NOT gate, 13 gates and a final AND of two wires computes the edge function (certificate of L-meta-3420)",
+ "rows": 24,
+ "inputs": [
+  5521457,
+  8532035,
+  3227782,
+  430348,
+  11083800,
+  113184,
+  902208,
+  13501056,
+  15731968
+ ],
+ "first_gate": {
+  "op": "or",
+  "args": [
+   0,
+   3
+  ]
+ },
+ "ops": [
+  "and",
+  "or"
+ ],
+ "ones_const": true,
+ "gate_bound": 14,
+ "target": 4095,
+ "symmetry": "auto",
+ "statement": {
+  "shape": "fn_nonot_and",
+  "nin": 9,
+  "one_rows": [
+   3,
+   6,
+   12,
+   24,
+   17,
+   33,
+   66,
+   132,
+   264,
+   160,
+   320,
+   288
+  ],
+  "zero_rows": [
+   42,
+   50,
+   69,
+   104,
+   116,
+   138,
+   201,
+   208,
+   261,
+   276,
+   385,
+   402
+  ],
+  "inp_defs": "def inpF (x : Fin 9 \u2192 Bool) : List Bool :=\n  List.ofFn x ++ [x 0 || x 3]\n\ndef inpOf (a : \u2115) : List Bool := inpF fun (i : Fin 9) => a.testBit \u2191i",
+  "subst": {
+   "INPX10": "List.ofFn x10 ++ [x10 0 || x10 3]"
+  }
+ }
+}

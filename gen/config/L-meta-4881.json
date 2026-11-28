@@ -1,0 +1,31 @@
+{
+  "step": "L-meta-4881",
+  "title": "Petersen graph minus a vertex, first gate OR(x_0, x_2), second gate word 12288: a trace reaching the target needs 14 steps",
+  "rows": 24,
+  "inputs": [
+    202052,
+    276515,
+    549652,
+    1097833,
+    101010,
+    10616859,
+    4456668,
+    2624736,
+    13635328
+  ],
+  "first_gate": 751444,
+  "extra": [
+    12288
+  ],
+  "ops": [
+    "and",
+    "or"
+  ],
+  "ones_const": false,
+  "gate_bound": 13,
+  "target": 16773120,
+  "symmetry": "auto",
+  "statement": {
+    "shape": "one_extra_fin"
+  }
+}
