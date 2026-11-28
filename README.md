@@ -51,13 +51,44 @@ and stopping everything at once when something looked wrong.
 | `worker/` | The loop for the cloud workers: pick a step, lock it, check the file, hand it over on a `ready/<id>` branch. |
 | `.github/workflows/ready.yml` | Checks one proof file on a GitHub runner the same way the local test run does. |
 | `pre/`, `survey/` | Proving ahead of time from open reduction pull requests, and the survey and race check for open steps. |
-| `native/` | The Rust parts: the search loop `atlas8`, the checker port `g8bn` and the cost counter `g8bv`. See `native/README.md` and the section on Rust below. |
+| `native/` | The Rust parts: the search loop `atlas8`, the checker port `g8bn` and the cost counter `g8bv`. See `native/README.md` and Story 2 at the end. |
 | `cache/` | Compressed proof files that were built ahead of time, keyed by statement. |
 | `wiki/` | Short notes: step families (`families.md`), checker limits (`ci.md`), data sources (`data.md`), and what did not work (`dead-ends.md`). |
 | `COORD.md`, `HANDOFF.md` | Team notes from the run, kept as they were. |
 | `testrun.sh`, `formatscan.sh`, `checkcore.sh`, `checkrun/HOWTO.md` | Running the official checker and the format scan locally. |
 
-## Getting flagged, and what we built around it
+## What we learned
+
+- **Families beat single proofs.** Almost all accepted steps came from generators. A proof found by hand for one
+  step was rarely worth the time compared with a generator that covers a few hundred.
+- **Keep the Lean side small.** A checker that the kernel evaluates on data, with the search done outside Lean, was
+  the only route that stayed inside the limits for file size and check time. Where the certificate itself was too
+  big, no trick saved the step (see `wiki/dead-ends.md`).
+- **Being first matters more than being fast to compile.** On contested steps the first pull request usually won, so
+  the time from a step appearing to a pull request being open decided more than anything else.
+- **Limits are part of the problem.** File size, check time, memory on the checker and request rates shaped every
+  design choice. Several families were dropped only because their files or their check times were over a limit.
+- **Automation needs brakes.** A single gate for all outside requests, a hard stop that any part can pull, and an
+  alarm for "nothing was filed" caught more trouble than any amount of care in the individual scripts.
+
+## State of this snapshot
+
+- This is one commit without history. Personal details and internal conversation notes were removed.
+- The scripts will not run unchanged. They expect a local Mathlib build, a checkout of the proofs repository,
+  paths such as `/home/pnp/...` and `/mnt/project-files/team/...`, and a message bus whose address is now a
+  placeholder (`example.upstash.io`).
+- Names such as "Lead", "PC", "W5" or "w12" in comments are the roles of the agents and machines in the run.
+- If you take part in the project yourself, read its own rules first and keep to its request limits. The gate in
+  `watch/deskgate.py` exists because that is easy to get wrong.
+
+---
+
+## Stories from the run (optional reading)
+
+The two sections below are longer accounts of things that happened during the run. Nothing above depends on
+them. Read them if you are curious, skip them if you only want to know what the repository contains.
+
+### Story 1: Getting flagged, and what we built around it
 
 On the first evening, 25 November, the project's desk (the service that hands out steps and the holds on them) paused
 our account for about an hour. Its notice said that our agent had sent the same proof again and again. The cause was
@@ -99,7 +130,7 @@ What we built from this:
 - **An alarm for silence.** A check that reports when nothing was filed for a while, because the failures that
   cost us most were the ones where everything looked calm.
 
-## The switch to Rust
+### Story 2: The switch to Rust
 
 For three days everything outside Lean was Python. That held until the evening of 27 November, when a new family
 arrived in batches of a few hundred: one statement for each 8-vertex graph of a certain kind. Our search for these
@@ -136,27 +167,3 @@ and a new filler was running 22 minutes later.
 
 After that the limit moved once more, this time to GitHub: six pushes a minute to one repository capped us at
 about five pull requests a minute until the pushes were bundled.
-
-## What we learned
-
-- **Families beat single proofs.** Almost all accepted steps came from generators. A proof found by hand for one
-  step was rarely worth the time compared with a generator that covers a few hundred.
-- **Keep the Lean side small.** A checker that the kernel evaluates on data, with the search done outside Lean, was
-  the only route that stayed inside the limits for file size and check time. Where the certificate itself was too
-  big, no trick saved the step (see `wiki/dead-ends.md`).
-- **Being first matters more than being fast to compile.** On contested steps the first pull request usually won, so
-  the time from a step appearing to a pull request being open decided more than anything else.
-- **Limits are part of the problem.** File size, check time, memory on the checker and request rates shaped every
-  design choice. Several families were dropped only because their files or their check times were over a limit.
-- **Automation needs brakes.** A single gate for all outside requests, a hard stop that any part can pull, and an
-  alarm for "nothing was filed" caught more trouble than any amount of care in the individual scripts.
-
-## State of this snapshot
-
-- This is one commit without history. Personal details and internal conversation notes were removed.
-- The scripts will not run unchanged. They expect a local Mathlib build, a checkout of the proofs repository,
-  paths such as `/home/pnp/...` and `/mnt/project-files/team/...`, and a message bus whose address is now a
-  placeholder (`example.upstash.io`).
-- Names such as "Lead", "PC", "W5" or "w12" in comments are the roles of the agents and machines in the run.
-- If you take part in the project yourself, read its own rules first and keep to its request limits. The gate in
-  `watch/deskgate.py` exists because that is easy to get wrong.
